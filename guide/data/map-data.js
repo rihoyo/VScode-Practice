@@ -33,6 +33,8 @@ const MAP_DATA = {
       desc: 'Node.js에 딸린 패키지 설치 도구다. npm install 한 줄로 다른 사람이 만든 도구를 받아온다.' },
     d3: { name: 'd3', glyph: 'd3', x: -420, y: -60, c: '#fdba74',
       desc: '움직이는 그래프를 그리는 라이브러리다. 이 지도에서 노드가 밀고 당기며 움직이는 물리 계산을 맡는다.' },
+    skills: { name: 'AI 스킬', glyph: 'skl', x: -560, y: 220, c: '#f9a8d4', link: 'github.html#skill-use',
+      desc: 'AI에게 특정 작업의 방법을 알려 주는 설명서 묶음이다. GitHub에서 가져와 설치한다.' },
     next: { name: '다음 배울 것', glyph: '?', x: 360, y: 200, c: '#7c8da1', ghost: true,
       desc: '새 기술을 배우면 이 지도에 노드와 연결이 늘어난다. 예: 워크트리, Figma MCP.' },
   },
@@ -91,6 +93,19 @@ const MAP_DATA = {
       how: 'Ctrl+Shift+X → Claude Code(게시자 Anthropic) 설치 → 편집기 오른쪽 위 ✱ → 로그인',
       ok: '채팅창이 열리고 요청하면 답이 온다.',
       link: 'vscode.html#claude-code' },
+
+    { id: 'claude-skills', a: 'claude', b: 'skills', status: 'plan', label: '설치·호출', dist: 230,
+      lead: 'GitHub에 공개된 스킬을 Claude Code에 더하는 연결이다.',
+      steps: [
+        { d: -1, pkt: '설치', t: 'README를 확인하고 스킬을 개인 또는 프로젝트 폴더에 설치한다.' },
+        { d: 1, pkt: '호출', t: '/스킬이름 뒤에 할 일을 적는다.' },
+        { d: -1, pkt: '작업 기준', t: 'Claude가 스킬의 설명서를 읽고 그 방법대로 작업한다.' },
+      ],
+      what: '작업 지침과 실행 스크립트가 오간다.',
+      why: '반복해서 설명하지 않고 특정 작업의 품질 기준을 적용하기 위해서다.',
+      how: 'README 확인 → 설치 → /reload-plugins(플러그인) → /스킬이름',
+      ok: '/skills 목록에 이름이 보이고 호출된다.',
+      link: 'github.html#skill-install' },
 
     { id: 'vscode-codex', a: 'vscode', b: 'codex', status: 'done', label: '확장', dist: 240,
       lead: 'Claude와 같은 방식으로 Codex 채팅창을 VS Code에 붙인다. 같은 저장소를 다른 AI의 눈으로도 볼 수 있다.',
