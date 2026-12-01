@@ -78,6 +78,7 @@
 <a class="sub" href="#skill-asset" data-tags="에셋 로고 스프라이트 logo-design-skill sprite-gen">에셋</a>
 <a class="sub" href="#skill-3d" data-tags="3D three.js 게임 img2threejs threejs-game-skills">three.js</a>
 <a class="sub" href="#skill-engine" data-tags="Godot Blender godot-ai blender-skills mcp-for-blender">고도와 블렌더</a>
+<a class="sub" href="#skill-tools" data-tags="Hyperframes Graphify OmniRoute ECC claude-video Headroom 토큰 절약 영상 하네스">작업 도구</a>
 <a href="#skill-make" data-tags="스킬 만들기 SKILL.md">7-3 직접 만들기</a>
 <a href="#notes" data-tags="주석 기준 출처">주석</a>
 </nav></aside>
@@ -553,7 +554,7 @@
 </section>
 <section id="skill-list">
 <h2>7-2 스킬 모음</h2>
-<p class="note"><b>설치 전 초안</b> · 아직 하나도 설치해 확인하지 않았다. 영상에서 다룬 스킬은 13개이고, impeccable과 humanizer를 더했다.<sup class="fn" data-fn="short-basis"></sup> <b>영상 판정</b>은 영상 제작자의 실험 결과로, 큼 8개, 조금 4개, 없음 1개다. 하는 일과 요구 사항은 각 저장소의 설명을 참고했고, 사용 요령은 이를 바탕으로 한 제안이다.<sup class="fn" data-fn="skill-video"></sup></p>
+<p class="note"><b>설치 전 초안</b> · 아직 하나도 설치해 확인하지 않았다. 비교 영상의 스킬 13개에 impeccable과 humanizer, 쇼츠에서 추가로 나온 <a href="#skill-tools">작업 도구</a> 6개를 더했다.<sup class="fn" data-fn="short-basis"></sup> <b>영상 판정</b>은 영상 제작자의 실험 결과로, 큼 8개, 조금 4개, 없음 1개다. 하는 일과 요구 사항은 각 저장소의 설명을 참고했고, 사용 요령은 이를 바탕으로 한 제안이다.<sup class="fn" data-fn="skill-video"></sup></p>
 <p><code>/plugin</code> 명령은 Claude Code 입력창에 한 줄씩, <code>npx</code>·<code>winget</code>·<code>uvx</code>·<code>claude</code> 명령은 터미널에 넣는다. 한글로 된 부탁과 <code>설치해 줘</code> 문장은 Claude Code 입력창에 넣고, 파일 이름과 내용은 내 작업에 맞게 바꾼다. 설치와 확인 방법은 <a href="#skill-install">설치와 호출</a>을 따른다.<sup class="fn" data-fn="skill-example"></sup></p>
 <p>이 저장소의 홈페이지 작업에는 <a href="#skill-web">웹</a>과 <a href="#skill-code">코딩 공통</a>부터 살펴보면 된다. 나머지는 해당 작업이 생길 때 쓴다.</p>
 <h3 id="skill-web">웹</h3>
@@ -642,6 +643,19 @@
 <tr><td><a href="https://github.com/ahujasid/mcp-for-blender">mcp-for-blender</a><br>없음</td><td>열려 있는 블렌더를 AI가 조작하게 연결한다.</td><td data-no-gl>PowerShell에서 차례로 실행한다.<br><code>winget install --id=astral-sh.uv -e</code><br>새 터미널을 연다.<br><code>uvx mcp-for-blender setup</code><br>자동 연결이 안 되면: <code>claude mcp add blender uvx mcp-for-blender</code><br><b>준비</b>: MCP, 블렌더 애드온, <code>uv</code>. 데이터 수집 설정을 확인한다.<sup class="fn" data-fn="skill-telemetry"></sup></td><td>블렌더의 애드온을 켜 연결한 뒤 <code>지금 장면에 책상 하나를 만들어 줘</code><br><b>요령</b>: 작업 파일을 먼저 저장한다. 영상의 비교에서는 뚜렷한 효과가 없었으므로 직접 조작이 필요할 때만 검토한다.</td></tr>
 </tbody>
 </table>
+<h3 id="skill-tools">작업 도구</h3>
+<p><a href="etc.html#v-skills-8">스킬 8개 쇼츠</a>의 목록 가운데 taste-skill은 <a href="#skill-web">웹</a>, ponytail은 <a href="#skill-code">코딩 공통</a>에 있다. 아래는 나머지 6개다. 스킬 하나로 끝나지 않고 별도 프로그램을 설치하는 것이 섞여 있다.<sup class="fn" data-fn="tools-basis"></sup></p>
+<table>
+<thead><tr><th>도구</th><th>쓸 때</th><th>설치와 준비</th><th>사용 예와 주의</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/heygen-com/hyperframes">Hyperframes</a></td><td>HTML로 모션 그래픽을 만들어 MP4로 뽑는다.</td><td data-no-gl><code>npx skills add heygen-com/hyperframes</code> 후 <b>Core Skills</b>를 고른다.<br><b>준비</b>: Node.js 22.19 이상, FFmpeg.</td><td><code>/hyperframes로 10초짜리 제품 소개 영상을 만들어 줘</code><br><b>성공</b>: 미리보기에서 확인한 장면이 MP4로 나온다.</td></tr>
+<tr><td><a href="https://github.com/Graphify-Labs/graphify">Graphify</a></td><td>코드와 문서를 관계 그래프로 만들어, 매번 파일을 뒤지지 않고 묻는다.</td><td data-no-gl><code>uv tool install graphifyy</code><br><code>graphify install</code><br><b>준비</b>: Python 3.11.5~3.14, <code>uv</code> 또는 <code>pipx</code>.</td><td><code>/graphify .</code> (Codex는 <code>$graphify</code>)<br><b>성공</b>: <code>graphify-out/</code>에 파일 3개가 생긴다.<br><b>주의</b>: 코드는 PC에서 처리하지만 문서, PDF, 이미지는 쓰는 AI 모델로 보낸다.</td></tr>
+<tr><td><a href="https://github.com/diegosouzapw/OmniRoute">OmniRoute</a></td><td>여러 AI 제공처를 한 주소로 묶고, 한도가 차면 다른 곳으로 넘긴다.</td><td data-no-gl><code>npm install -g omniroute</code><br><code>omniroute</code><br><b>준비</b>: Node.js. 제공처 계정은 직접 만들어 연결한다.</td><td>대시보드에서 제공처를 연결하고 API 키를 만든다.<br><b>주의</b>: 질문과 코드는 선택된 외부 제공처로 간다. 무료 한도는 OmniRoute가 주는 것이 아니고 제공처마다 한도와 약관이 다르다. 회사 코드에는 허락 없이 쓰지 않는다.</td></tr>
+<tr><td><a href="https://github.com/affaan-m/ECC">ECC</a></td><td>스킬, 에이전트, 명령, 훅을 한꺼번에 갖춘 작업 환경을 설치한다.</td><td data-no-gl><code>npx ecc-universal@2.2.3 setup</code><br><b>준비</b>: Node.js 18 이상, Git, Claude Code.</td><td>개인용 안내는 <b>Global user</b>와 <b>Standard</b> 훅을 고른다.<br><b>성공</b>: 새 대화의 <code>/plugin list</code>에 <code>ecc@ecc</code>가 켜져 있다.<br><b>주의</b>: 바꾸는 범위가 크다. 설치 방식 하나만 쓰고, 훅 내용을 확인한다.</td></tr>
+<tr><td><a href="https://github.com/bradautomates/claude-video">claude-video</a></td><td>AI가 영상의 장면과 자막을 읽고 질문에 답한다.</td><td data-no-gl><code>/plugin marketplace add bradautomates/claude-video</code><br><code>/plugin install watch@claude-video</code><br><b>준비</b>: Python 3.10 이상, FFmpeg, yt-dlp. 유튜브는 JavaScript 실행 환경도 필요하다.</td><td><code>/watch</code>를 입력해 <code>/watch:watch</code>를 고르고 영상과 질문을 넣는다.<br><b>주의</b>: Gemini 방식은 영상을 Google로 보낸다. 비공개 영상은 <code>local</code> 방식을 고른다.</td></tr>
+<tr><td><a href="https://github.com/headroomlabs-ai/headroom">Headroom</a></td><td>AI가 읽는 도구 출력과 기록을 압축해 토큰을 줄인다.</td><td data-no-gl><code>uv tool install --python 3.13 "headroom-ai[all]"</code><br><b>준비</b>: <code>uv</code>.</td><td><code>headroom wrap claude</code>로 실행하고 <code>headroom doctor</code>로 연결을 확인한다.<br><b>주의</b>: AI와의 통신이 이 프로그램을 거친다. 절감률은 자료 종류에 따라 다르다.</td></tr>
+</tbody>
+</table>
 </section>
 <section id="skill-make">
 <h2>7-3 직접 만들기</h2>
@@ -687,7 +701,8 @@ disable-model-invocation: true
 <li data-fn="actions-unit">요금 페이지는 Actions를 분 단위(Free 2,000분, Team 3,000분, Enterprise 50,000분)로, 공식 문서는 포함 사용액(Free $12, Team $18, Enterprise Cloud $300)으로 적어 두 곳이 서로 다르게 보인다. 두 쪽이 어떻게 이어지는지는 문서에 적혀 있지 않다. 실제 청구는 결제 화면에서 확인한다.</li>
 <li data-fn="delete-basis">2026-11-24에 GitHub 공식 문서 세 쪽(저장소 삭제, 저장소 복구, 조직 삭제)을 읽어 정리했다. 문서에 적혀 있지 않은 항목은 "적혀 있지 않다"고 밝혔고, 추측으로 채우지 않았다.</li>
 <li data-fn="org-restore">조직 복구 문서는 열리지 않아서 복구 가능 여부와 기간을 확인하지 못했다. 확인 전이므로 복구되지 않는다고 보고, 지우기 전에 반드시 백업한다.</li>
-<li data-fn="short-basis">impeccable과 humanizer는 <a href="https://lazyowen.com/guides/designskill">게으른 빌더의 디자인 가이드</a>와 <a href="https://lazyowen.com/guides/claude-first-setup-memory-humanizer">처음 세팅 가이드</a>에 나온 것을 2026-11-29에 각 README로 확인해 더했다. 같은 이름의 제작자가 올린 <a href="https://www.youtube.com/shorts/l_RB6lTTrKE">쇼츠</a>의 스킬 8개 목록은 확인하지 못했고, 두 스킬이 그 8개에 드는지도 알 수 없다.</li>
+<li data-fn="short-basis">impeccable과 humanizer는 <a href="https://lazyowen.com/guides/designskill">게으른 빌더의 디자인 가이드</a>와 <a href="https://lazyowen.com/guides/claude-first-setup-memory-humanizer">처음 세팅 가이드</a>에 나온 것을 2026-11-29에 각 README로 확인해 더했다. 같은 이름의 제작자가 올린 <a href="https://www.youtube.com/shorts/l_RB6lTTrKE">쇼츠</a>의 8개에는 들지 않는다.</li>
+<li data-fn="tools-basis">이름은 2026-12-01에 쇼츠 화면에서 확인했다. 설치, 요구 사항, 주의는 같은 날 각 공식 저장소 README의 해당 부분을 읽어 정리했다. 하나도 설치하거나 실행하지 않았고 전체 코드는 검토하지 않았다. 사용 예의 부탁 문장은 Hyperframes만 README의 예를 옮겨 바꾼 것이다.</li>
 <li data-fn="impeccable-init">README의 명령 표는 <code>init</code>이 <code>PRODUCT.md</code>를, <code>document</code>가 <code>DESIGN.md</code>를 쓴다고 적는다. 제작자 사이트 가이드는 <code>init</code>으로 두 파일이 생긴다고 안내한다. 실행해 확인하지 않았다.</li>
 <li data-fn="humanizer-app">앱의 메뉴 이름은 요금제와 버전에 따라 다를 수 있다. 제작자 가이드는 Customize의 Skills 또는 Plugins에서 올리는 방법을 안내한다. 화면은 확인하지 않았다.</li>
 <li data-fn="skill-make-basis">구조와 항목 이름은 Claude Code 공식 문서의 Skills를 따랐다. 예시 스킬은 이 저장소에 맞춰 새로 썼고 실행해 확인하지 않았다.</li>
