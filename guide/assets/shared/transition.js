@@ -19,6 +19,7 @@
     linux: { bg: '#080b09', fg: '#5ee08f', cmd: '$ cd ~/linux' },
     network: { bg: '#e8eef4', fg: '#1d6fb8', cmd: '$ ping network' },
     ai: { bg: '#0d0f13', fg: '#e9855f', cmd: '$ claude' },
+    etc: { bg: '#12100e', fg: '#f2b33d', cmd: '$ play guide' },
   };
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -28,6 +29,7 @@
     if (/\/network\.html$/.test(p)) return 'network';
     if (/\/keywords\.html$/.test(p)) return 'keywords';
     if (/\/ai\.html$/.test(p)) return 'ai';
+    if (/\/etc\.html$/.test(p)) return 'etc';
     if (/\/guide\//.test(p)) return 'vscode';
     return 'home';
   };

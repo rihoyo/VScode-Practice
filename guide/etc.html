@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기타 가이드 · 나의 개발 스텝</title>
+<script src="assets/shared/transition.js"></script>
+<link rel="stylesheet" href="assets/shared/site-ui.css">
+<link rel="stylesheet" href="assets/shared/glossary.css">
+<link rel="stylesheet" href="assets/etc/etc.css">
+<script src="data/generated/search-index.js" defer></script>
+<script src="data/generated/glossary-data.js" defer></script>
+<script src="data/sites.js" defer></script>
+<script src="assets/shared/site-nav.js" defer></script>
+<script src="assets/shared/glossary.js" defer></script>
+<script src="assets/etc/etc.js" defer></script>
+</head>
+<body class="etc">
+<header class="hero">
+<div class="sitenav"></div>
+<h1>기타 가이드</h1>
+<p>영상으로 본 가이드를 원본과 함께 보관한다. 광고와 홍보는 빼고 핵심, 과정, 팁, 도구와 사이트만 남긴다. 확인하지 못한 것은 확인 전으로 적는다.<sup class="fn" data-fn="etc-rule"></sup></p>
+</header>
+<div class="body">
+<nav class="rail" data-toc aria-label="이 페이지의 목차">
+<b>목차</b>
+<span class="part">3D · 애니메이션</span>
+<a href="#v-zzz-anim" data-tags="3D 애니메이션 Maya Blender 툰셰이더 젠존제">젠존제 아바타 애니메이션</a>
+<span class="part">AI 영상</span>
+<a href="#v-ai-previs" data-tags="AI영상 프리비즈 블렌더 힉스필드 씨댄스 wan">AI 영상 프리비즈</a>
+<span class="part">AI 코딩 스킬</span>
+<a href="#v-skills-13" data-tags="클로드 스킬 13개 비교">인기 스킬 13개 비교</a>
+<a href="#v-skills-8" data-tags="클로드 스킬 8개 쇼츠">스킬 8개 쇼츠</a>
+<a href="#notes" data-tags="주석 기준 출처">주석</a>
+</nav>
+<main>
+
+<h2 class="cat">3D · 애니메이션</h2>
+<article class="clip" id="v-zzz-anim">
+<div class="media"><div class="stick">
+<div class="yt" data-yt="tPQl_ujBjX4" data-title="젠존제 아바타로 애니메이션 출력하는 법"><a href="https://www.youtube.com/watch?v=tPQl_ujBjX4" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/tPQl_ujBjX4/hqdefault.jpg" alt="젠존제 아바타로 애니메이션 출력하는 법 썸네일" loading="lazy"></a></div>
+<ul class="meta">
+<li><b>채널</b>철마야달려라 Run IronHorse</li>
+<li><b>게시</b>2026-11-29</li>
+<li><b>길이</b>10분 15초</li>
+<li><b>확인 범위</b>설명란, 링크된 저장소</li>
+</ul>
+</div></div>
+<div class="sum">
+<h2>젠존제 아바타로 애니메이션 출력하는 법 (Maya, Blender)</h2>
+<p class="one">게임 캐릭터 아바타에 툰 셰이더(만화처럼 칠하는 표현)를 입혀 애니메이션으로 뽑는 방법을 다루는 영상이다. 영상 속 작업 과정은 확인 전이다.</p>
+<h3>팁</h3>
+<ul>
+<li>설명란은 Jideeh의 최신 셰이더에 블렌더 아바타 리깅(움직일 뼈대 설정)이 들어 있어, 블렌더로 시작하면 더 편할 수 있다고 안내한다.<sup class="fn" data-fn="zzz-rig"></sup></li>
+</ul>
+<h3>도구와 사이트</h3>
+<ul>
+<li><b>Maya, Blender</b>: 제목에 나온 3D 제작 프로그램이다.</li>
+<li><a href="https://github.com/kamone416/MayaToonOutlineShader">MayaToonOutlineShader</a>: Maya용 실시간 툰·외곽선 셰이더다. MIT 라이선스이고 Arnold 렌더러는 지원하지 않는다. 내려받기는 <a href="https://kamone416.gumroad.com/l/hnddn">제작자의 Gumroad</a>로 안내한다.</li>
+</ul>
+<h3>셰이더 설정 순서</h3>
+<p>아래는 영상이 아니라 링크된 저장소의 README를 옮긴 것이다.<sup class="fn" data-fn="zzz-readme"></sup></p>
+<ol>
+<li><code>dx11Shader.mll</code> 플러그인을 켠다.</li>
+<li><code>Preferences &gt; Display &gt; Viewport 2.0 &gt; Rendering engine</code>에서 DirectX 11을 고른다.</li>
+<li>Color Management 설정을 <code>Legacy</code>로 바꾼다.</li>
+<li>설정을 저장하고 Maya를 다시 켠다.</li>
+<li><code>Hypershade &gt; Create &gt; Materials &gt; DirectX 11 Shader</code>로 재질을 만든다.</li>
+<li>재질 속성의 셰이더 파일을 받은 <code>MayaToonOutline.fx</code>로 바꾼다.</li>
+<li>재질을 모델에 적용하고 <code>Textured</code>를 켠다. 화면에 툰 표현이 실시간으로 보이면 성공이다.</li>
+</ol>
+<p class="todo"><b>확인 전</b> · 아바타를 구하는 곳, 리깅과 동작 적용, 애니메이션 출력 설정. 게임 캐릭터 모델은 배포처의 이용 조건을 먼저 확인한다.</p>
+</div>
+</article>
+
+<h2 class="cat">AI 영상</h2>
+<article class="clip" id="v-ai-previs">
+<div class="media"><div class="stick">
+<div class="yt" data-yt="lyNzEk8H9AM" data-title="AI 영상 프리비즈"><a href="https://www.youtube.com/watch?v=lyNzEk8H9AM" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/lyNzEk8H9AM/hqdefault.jpg" alt="AI 영상 프리비즈 썸네일" loading="lazy"></a></div>
+<ul class="meta">
+<li><b>채널</b>브랜드 도적단 / 반토막AI</li>
+<li><b>게시</b>2026-10-29</li>
+<li><b>길이</b>12분 45초</li>
+<li><b>확인 범위</b>설명란과 장 제목</li>
+<li><b>광고</b>유료 광고 포함 영상</li>
+</ul>
+</div></div>
+<div class="sum">
+<h2>아스트라 + 블렌더 + 힉스필드로 AI 영상 비용 줄이기</h2>
+<p class="one">AI 영상은 다시 생성하는 만큼 비용이 든다. 비싼 생성 전에 <b>프리비즈</b>(구도와 움직임을 미리 잡는 시안 영상)를 만들어 참고 자료로 넣는다.<sup class="fn" data-fn="video-basis"></sup></p>
+<h3>과정</h3>
+<ol>
+<li>따라 할 원본 영상과, 결과에 넣을 인물(얼굴, 착장)·제품·장소 사진을 모은다.</li>
+<li>영상 모델로 프리비즈를 만든다. 원하는 동작이 안 나오면 블렌더로 만든다. 그림을 프리비즈로 쓰는 방법도 있다.</li>
+<li>프리비즈를 <b>빼기, 색으로 표시, 나누기</b>로 정리한다.<sup class="fn" data-fn="video-tips"></sup></li>
+<li>이 단계에서 카메라와 움직임이 맞을 때까지 고친다.</li>
+<li>프리비즈, 사진, 프롬프트를 함께 넣어 생성한다. 구도와 동작이 프리비즈를 따르고 인물과 제품이 사진과 같으면 성공이다.</li>
+</ol>
+<h3>도구와 제한</h3>
+<div class="tbl"><table>
+<thead><tr><th>도구</th><th>쓰는 곳</th><th>확인한 사양</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.blender.org/">블렌더</a></td><td>3D 프리비즈</td><td>PC 설치가 필요하다.</td></tr>
+<tr><td><a href="https://github.com/AlibabaCloud-Official/Wan3.0">Wan 3.0</a></td><td>프리비즈 바로 만들기</td><td>최대 30초, 참고 자료 최대 20개다.<sup class="fn" data-fn="video-spec"></sup></td></tr>
+<tr><td><a href="https://docs.higgsfield.ai/docs/models/seedance-2-5/reference-to-video">씨댄스 2.5 (힉스필드)</a></td><td>최종 생성</td><td>API 기준 이미지 30, 영상 10, 음성 10개까지이고 합계 50개 이하다. 참고 영상과 음성은 종류별 합계 30초까지, 기본 720p다.<sup class="fn" data-fn="video-spec"></sup></td></tr>
+<tr><td>Codex, GPT 아스트라</td><td>블렌더 작업, 프롬프트 작성</td><td>아래 무료 스킬을 쓴다.</td></tr>
+</tbody>
+</table></div>
+<h3>무료 스킬 bantomak-previs</h3>
+<p>블렌더 프리비즈 영상과 씨댄스용 프롬프트를 만든다.<sup class="fn" data-fn="video-skill"></sup></p>
+<ol>
+<li><a href="https://drive.google.com/drive/folders/1D2ZHM4SCdjawTcR5ul48C6p9z0zjnpkG">제작자의 공유 폴더</a>에서 <code>bantomak-previs.zip</code>을 받는다.</li>
+<li>Codex 대화창에 zip을 끌어다 놓고 <code>이 스킬 설치해 줘</code>라고 입력한다. 설치 전에 <code>SKILL.md</code>와 스크립트를 먼저 읽어 보게 한다.</li>
+<li>새 채팅에 원본 영상과 사진을 올리고 <code>$bantomak-previs</code>로 부른다. 프리비즈 영상과 완성 프롬프트가 나오면 성공이다.</li>
+</ol>
+<h3>주의</h3>
+<ul>
+<li>받은 프롬프트는 내 영상에 맞게 바꾼다.</li>
+<li>원본 영상, 얼굴, 제품 이미지는 쓸 권리가 있는 것만 올린다.</li>
+</ul>
+<p class="todo"><b>확인 전</b> · 세 가지 정리 요령의 세부 방법, 실제 비용 절감 폭.</p>
+</div>
+</article>
+
+<h2 class="cat">AI 코딩 스킬</h2>
+<article class="clip" id="v-skills-13">
+<div class="media"><div class="stick">
+<div class="yt" data-yt="fuNsKrTZTEQ" data-title="깃허브 인기 클로드 스킬 13개 비교"><a href="https://www.youtube.com/watch?v=fuNsKrTZTEQ" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/fuNsKrTZTEQ/hqdefault.jpg" alt="깃허브 인기 클로드 스킬 13개 비교 썸네일" loading="lazy"></a></div>
+<ul class="meta">
+<li><b>채널</b>사장님은 말만 합니다</li>
+<li><b>게시</b>2026-11-24</li>
+<li><b>길이</b>18분 1초</li>
+<li><b>확인 범위</b>설명란</li>
+</ul>
+</div></div>
+<div class="sum">
+<h2>깃허브 인기 클로드 스킬 13개, 깔면 정말 달라질까?</h2>
+<p class="one">설치 전후의 Claude Code에 같은 부탁을 넣어 비교했다. 효과 큼 8개, 조금 4개, 없음 1개다.</p>
+<h3>결과</h3>
+<div class="tbl"><table>
+<thead><tr><th>분야</th><th>효과 큼</th><th>조금·없음</th></tr></thead>
+<tbody>
+<tr><td><a href="github.html#skill-web">웹</a></td><td>frontend-design, taste-skill, hallmark</td><td>조금: chrome-devtools-mcp</td></tr>
+<tr><td><a href="github.html#skill-code">코딩 공통</a></td><td>ponytail</td><td>조금: superpowers</td></tr>
+<tr><td><a href="github.html#skill-asset">에셋</a></td><td>logo-design-skill, sprite-gen</td><td>-</td></tr>
+<tr><td><a href="github.html#skill-3d">three.js</a></td><td>img2threejs</td><td>조금: threejs-game-skills</td></tr>
+<tr><td><a href="github.html#skill-engine">고도와 블렌더</a></td><td>blender-skills</td><td>조금: godot-ai, 없음: mcp-for-blender</td></tr>
+</tbody>
+</table></div>
+<h3>실험 조건</h3>
+<ul>
+<li>모델은 Claude Opus 5.5(추론 high)로 고정했다.</li>
+<li>대부분 세 번 실행해 가운데 값을 봤다. img2threejs, sprite-gen, taste-skill, hallmark는 한 번만 실행했다.</li>
+<li>시간과 비용은 효과 판정과 따로 봤다. 다시 실행하면 결과가 달라질 수 있다.</li>
+</ul>
+<p>설치와 사용 방법은 겹치지 않게 <a href="github.html#skill-list">GitHub의 스킬 모음</a>에만 둔다.</p>
+</div>
+</article>
+
+<article class="clip" id="v-skills-8">
+<div class="media"><div class="stick">
+<div class="yt" data-yt="l_RB6lTTrKE" data-title="클로드 스킬 8개 쇼츠"><a href="https://www.youtube.com/watch?v=l_RB6lTTrKE" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/l_RB6lTTrKE/hqdefault.jpg" alt="클로드 스킬 8개 쇼츠 썸네일" loading="lazy"></a></div>
+<ul class="meta">
+<li><b>채널</b>오웬 | 게으른 빌더</li>
+<li><b>게시</b>2026-09-22</li>
+<li><b>길이</b>14초</li>
+<li><b>확인 범위</b>제목과 설명란</li>
+</ul>
+</div></div>
+<div class="sum">
+<h2>3달만에 9만 달성하게 해 준 클로드 스킬 8개</h2>
+<p class="one">설명란은 고정 댓글을 보라고 안내한다. 스킬 8개 목록은 확인하지 못했다.</p>
+<p>같은 제작자 이름의 사이트 가이드에서 확인한 <a href="github.html#skill-impeccable">impeccable</a>과 <a href="github.html#skill-humanizer">humanizer</a>는 따로 정리했다. 이 영상의 8개에 드는지는 알 수 없다.</p>
+<p class="todo"><b>확인 전</b> · 스킬 8개의 이름과 설명. 고정 댓글 내용이 필요하다.</p>
+</div>
+</article>
+
+<section class="notes" id="notes">
+<h2>주석</h2>
+<ol>
+<li data-fn="etc-rule">영상은 웹 주소로 열면 이 페이지에서 재생된다. PC에서 파일로 열면 유튜브가 재생을 막을 수 있어 썸네일을 누르면 유튜브가 열린다. 각 카드의 확인 범위에 적지 않은 영상 화면과 음성은 확인하지 않았다.</li>
+<li data-fn="zzz-rig">설명란의 안내를 옮긴 것이다. Jideeh 셰이더의 주소는 설명란에 없었고 확인하지 않았다.</li>
+<li data-fn="zzz-readme">2026-12-01에 kamone416/MayaToonOutlineShader의 README와 저장소 정보를 읽었다. 저장소의 마지막 Push는 2023-12-22로 나와, 지금 Maya 버전에서의 동작은 확인 전이다. 실행해 보지 않았다.</li>
+<li data-fn="video-basis">출처는 유튜브 <a href="https://www.youtube.com/watch?v=lyNzEk8H9AM">아스트라 + 블렌더 + 힉스필드 조합으로 AI 비용 반토막 내는 법</a>(브랜드 도적단 / 반토막AI)의 설명란과 장 제목이다. 2026-11-29에 확인했고, 영상 화면과 자막은 확인하지 않았다. 작업 순서는 장 제목과 설명란을 바탕으로 정리한 것이다. 이 영상은 유료 광고를 포함하고 도구 가입 링크는 제휴 링크라고 밝혀, 광고, 할인, 제휴 내용은 옮기지 않았다. 비용이 절반이 된다는 것은 확인하지 않았다.</li>
+<li data-fn="video-tips">세 요령은 영상의 장 제목이다. 구체적으로 무엇을 빼고, 어디에 색을 칠하고, 어떻게 나누는지는 확인 전이다.</li>
+<li data-fn="video-spec">2026-11-29에 Wan 3.0 공식 GitHub README와 힉스필드 API 문서를 읽었다. 씨댄스 수치는 API 기준이라 웹 화면이나 CLI의 제한은 다를 수 있고, 요금은 확인하지 않았다.</li>
+<li data-fn="video-skill">설치 순서와 호출 이름은 영상 설명란의 안내다. 파일은 받지도 실행하지도 않았다. Codex의 <code>$</code> 호출 방식은 OpenAI의 Codex 스킬 문서로 확인했다. 제작자가 아닌 곳에서 받은 파일은 쓰지 않는다.</li>
+</ol>
+</section>
+</main>
+</div>
+</body>
+</html>
