@@ -1,4 +1,4 @@
-/* AI 페이지 · 6장 기억 시뮬레이터
+/* AI 페이지 · 7장 기억 시뮬레이터
  * 도구(Claude Code 로컬·클라우드 / Codex 로컬·Cloud)와 상황을 고르고 "새 채팅 시작"을 누르면,
  * 디스크의 파일이 차례대로 빛나며 컨텍스트 창으로 날아 들어간다. 못 읽는 파일은 이유를 단다.
  * 내용은 SOURCES(어디에 무엇이 있나)와 rule()(그 상황에서 읽히나)만 고치면 된다. */
@@ -50,9 +50,9 @@
       { id: 'log', layer: 'chat', name: '그 클라우드 세션', path: 'claude.ai/code', when: 'resume', what: '이어 가는 클라우드 세션의 대화다. claude --teleport로 터미널에 가져오면 그때부터는 따로 갈라진 로컬 복사본이 된다.' },
     ],
     codex: [
-      { id: 'user', layer: 'user', name: 'AGENTS.md', path: '~/.codex/', when: 'start', what: '내 모든 프로젝트 규칙이다. AGENTS.override.md가 있으면 그것 하나만 쓴다.' },
+      { id: 'user', layer: 'user', name: 'AGENTS.md', path: '$CODEX_HOME (기본 ~/.codex/)', when: 'opt', what: '비어 있지 않은 AGENTS.override.md가 우선이다. 없으면 AGENTS.md를 쓴다.' },
       { id: 'mems', layer: 'user', name: 'memories_v2/', path: '~/.codex/', when: 'off', what: '지난 채팅에서 고른 요약이다. 기본은 꺼져 있고, 규칙이 아니라 회상용이다.' },
-      { id: 'proj', layer: 'repo', name: 'AGENTS.md', path: '저장소 루트', when: 'start', what: 'Git 루트부터 시작 폴더까지 내려오며 폴더마다 하나씩 읽는다. 합계 32KiB까지다.' },
+      { id: 'proj', layer: 'repo', name: 'AGENTS.md', path: '저장소 루트', when: 'start', what: 'Git 루트부터 시작 폴더까지 폴더마다 AGENTS.override.md → AGENTS.md → 설정한 대체 파일 순으로 찾아 하나만 읽는다.' },
       { id: 'sub', layer: 'sub', name: 'guide/AGENTS.md', path: 'guide/', when: 'cwd', what: '시작 폴더가 guide/일 때 시작과 함께 읽는다. 시작 폴더보다 아래는 찾지 않는다.' },
       { id: 'log', layer: 'chat', name: 'sessions/', path: '~/.codex/', when: 'resume', what: '대화 기록이다. 채팅을 재개하면 이어 쓰고, 새 채팅은 이어받지 않는다.' },
     ],
@@ -88,7 +88,7 @@
       resume: '이어 가는 클라우드 세션의 대화가 다시 들어온다. --resume은 클라우드 세션을 보여 주지 않고, 터미널로 가져올 때는 --teleport를 쓴다.',
     },
     codex: {
-      new: '전역 지침과 저장소 지침이 들어온다. 메모리는 켜 둔 경우에만 참고한다.',
+      new: 'TOML 설정을 먼저 적용한 뒤 전역 지침과 저장소 지침을 읽는다. 일반 작업 파일은 일하면서 필요한 것만 연다.',
       sub: '루트 AGENTS.md를 읽고 guide/AGENTS.md를 뒤에 읽는다. 가까운 쪽이 충돌 시 이긴다.',
       moved: '저장소 안 지침은 같이 옮겨진다. 시작 폴더를 새 경로로 다시 열면 된다.',
       other: '저장소 지침만 같다. ~/.codex의 지침과 기록은 그 사람 PC에 따로 있다.',
@@ -119,7 +119,7 @@
   }
 
   const LAYER_LABEL = { chat: '지난 채팅 기록 · 범위: 그 채팅 하나' };
-  let tool = 'claude', scene = 'new', running = 0;
+  let tool = 'claude', scene = 'new', running = 0, limit = '32';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   root.innerHTML = `
@@ -128,6 +128,12 @@
   <div class="ms-scenes" role="group" aria-label="상황"></div>
   <button type="button" class="ms-run">▶ 새 채팅 시작</button>
 </div>
+<fieldset class="ms-setup" hidden>
+  <legend>Codex 로컬 · 시작 지침 읽기 한도</legend>
+  <label><input type="radio" name="ms-limit" value="32" checked> 32 KiB 기본값</label>
+  <label><input type="radio" name="ms-limit" value="64"> 64 KiB 프로젝트 예시</label>
+  <p class="ms-config-status" aria-live="polite"></p>
+</fieldset>
 <div class="ms-body">
   <div class="ms-disk"><b class="ms-cap">디스크에 남아 있는 것</b><div class="ms-layers"></div><div class="ms-chat"></div></div>
   <div class="ms-flow" aria-hidden="true"><span></span></div>
@@ -147,6 +153,8 @@
   function draw() {
     running++;
     root.dataset.tool = tool;
+    $('.ms-setup').hidden = tool !== 'codex';
+    $('.ms-config-status').textContent = '';
     root.querySelectorAll('[data-tool]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tool === tool)));
     root.querySelectorAll('[data-scene]').forEach((b) => b.classList.toggle('on', b.dataset.scene === scene));
     const src = SOURCES[tool];
@@ -215,6 +223,15 @@
       log.appendChild(row);
       await wait(160);
     };
+    if (tool === 'codex') {
+      const config = document.createElement('li');
+      const bytes = limit === '64' ? '65536' : '32768';
+      const setting = limit === '64' ? '신뢰된 프로젝트의 .codex/config.toml 예시' : '별도 설정이 없을 때의 기본값';
+      config.innerHTML = '<b>0. 실행기 설정</b> · 사용자 설정 → 신뢰된 프로젝트 설정 → 명령줄 <code>-c</code> (뒤쪽이 우선한다). <code>project_doc_max_bytes = ' + bytes + '</code> · ' + setting + '이다. 설정 파일은 모델로 날아가지 않는다.';
+      log.appendChild(config);
+      $('.ms-config-status').textContent = '프로젝트 지침 읽기 한도: ' + limit + ' KiB · 모델 컨텍스트와 별개다.';
+      await wait(340);
+    }
     for (const [s, st, why] of plan) if (st === 'load') await step(s, why);
     const late = plan.filter(([, st]) => st === 'later');
     if (late.length && my === running) {
@@ -232,12 +249,23 @@
       row.innerHTML = `<b>${st === 'miss' ? '없음' : '안 읽음'}</b> <code>${s.name}</code> · ${why}`;
       log.appendChild(row);
     });
+    if (tool === 'codex' || tool === 'cloud') {
+      const work = document.createElement('li');
+      work.innerHTML = '<b>작업 중</b> · 요청에 필요한 Markdown, 코드, 문서만 도구로 연다. 저장소 전체가 시작 지침에 들어가는 것은 아니다.';
+      log.appendChild(work);
+    }
     const sum = document.createElement('li');
     sum.className = 'ms-sum';
     sum.innerHTML = '<b>정리</b> ' + SUMMARY[tool][scene];
     log.appendChild(sum);
     root.classList.add('done');
   }
+
+  root.addEventListener('change', (e) => {
+    if (!e.target.matches('input[name="ms-limit"]')) return;
+    limit = e.target.value;
+    draw();
+  });
 
   root.addEventListener('click', (e) => {
     // root에도 data-tool이 붙어 있으므로 버튼으로 한정한다
