@@ -16,7 +16,7 @@
 .pm-caret{font-size:.7rem;color:var(--mute);transition:transform .25s}
 .pm-btn[aria-expanded="true"] .pm-caret{transform:rotate(180deg)}
 .pm-list{position:absolute;left:0;top:calc(100% + .4rem);width:min(22rem,calc(100vw - 2rem));max-height:min(32rem,calc(100vh - 6rem));overflow:auto;
-  background:var(--panel);border:1px solid var(--line2);border-top:2px solid var(--accent);box-shadow:8px 8px 0 var(--shadow);padding:.4rem;animation:pmin .22s}
+  background:var(--panel);border:1px solid var(--line2);border-top:2px solid var(--accent);box-shadow:8px 8px 0 var(--shadow);padding:.4rem;animation:pmin .22s;z-index:60} /* 탭(position:relative)보다 항상 위 */
 .pm-list[hidden]{display:none}
 .tg .pm-list{left:auto;right:0}
 .tg-pop{width:min(26rem,calc(100vw - 2rem))}
@@ -68,7 +68,7 @@ header .tabs{margin:1rem 0 0}
 .tb-kw{flex:none;padding:.15rem .6rem;border:1px solid var(--line2);font:.78rem/1.6 var(--mono);color:var(--mute);text-decoration:none;white-space:nowrap}
 .tb-kw:hover,.tb-kw[aria-current="page"]{color:var(--accent);border-color:var(--accent)}
 @media(max-width:700px){
-  .sitenav{position:static;margin:0 0 1rem;flex-wrap:wrap}
+  .sitenav{position:relative;left:auto;right:auto;top:auto;margin:0 0 1rem;flex-wrap:wrap} /* static이면 z-index가 무시돼 아래 탭이 목록을 덮는다 */
   .hd-tools .tb-kw{display:inline-block}
   .tg-pop{position:fixed;left:1rem;right:1rem;top:auto;width:auto}
   .tb-search input{width:5.5rem}
