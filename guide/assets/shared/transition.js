@@ -20,6 +20,8 @@
     network: { bg: '#e8eef4', fg: '#1d6fb8', cmd: '$ ping network' },
     ai: { bg: '#0d0f13', fg: '#e9855f', cmd: '$ claude' },
     etc: { bg: '#12100e', fg: '#f2b33d', cmd: '$ play guide' },
+    windows: { bg: '#0c0f14', fg: '#3a96dd', cmd: 'C:\\> winver' },
+    lab: { bg: '#070b0e', fg: '#22d3ee', cmd: '$ ./run-experiment' },
   };
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -29,7 +31,9 @@
     if (/\/network\.html$/.test(p)) return 'network';
     if (/\/keywords\.html$/.test(p)) return 'keywords';
     if (/\/ai\.html$/.test(p)) return 'ai';
-    if (/\/(etc|3d-test|code-test)\.html$/.test(p)) return 'etc';
+    if (/\/etc\.html$/.test(p)) return 'etc';
+    if (/\/windows\.html$/.test(p)) return 'windows';
+    if (/\/(lab|3d-test|code-test)\.html$/.test(p)) return 'lab';
     if (/\/guide\//.test(p)) return 'vscode';
     return 'home';
   };

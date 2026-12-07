@@ -13,6 +13,9 @@ window.SITE_CONFIG = {
     { id: 'linux', name: '리눅스', d: 'OS 이해하기 · 터미널로 보는 노트', c: '#e95420', pages: [
       { href: 'linux.html', name: '리눅스 홈' },
     ] },
+    { id: 'windows', name: 'Windows 공부', d: '내 PC 관리 · 대용량 백업부터', c: '#3a96dd', pages: [
+      { href: 'windows.html', name: 'Windows 홈' },
+    ] },
     { id: 'network', name: '네트워크', d: '구조 설계와 자격 시험 · 도면으로 보는 노트', c: '#1d6fb8', pages: [
       { href: 'network.html', name: '네트워크 홈' },
     ] },
@@ -21,6 +24,9 @@ window.SITE_CONFIG = {
     ] },
     { id: 'etc', name: '기타 가이드', d: '영상 원본과 핵심 요약 · 과정, 팁, 도구 모음', c: '#f2b33d', pages: [
       { href: 'etc.html', name: '기타 가이드 홈' },
+    ] },
+    { id: 'lab', name: '테스트 랩', d: '실험 보관함 · 3D 스크롤 · 코드 연출', c: '#22d3ee', pages: [
+      { href: 'lab.html', name: '랩 홈' },
       { href: '3d-test.html', name: '3D 테스트' },
       { href: 'code-test.html', name: '코드 테스트' },
     ] },

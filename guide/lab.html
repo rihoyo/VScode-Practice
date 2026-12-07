@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>테스트 랩 · 나의 개발 스텝</title>
+<script src="assets/shared/transition.js"></script>
+<link rel="stylesheet" href="assets/shared/site-ui.css">
+<link rel="stylesheet" href="assets/shared/glossary.css">
+<link rel="stylesheet" href="assets/lab/lab.css">
+<script src="data/generated/search-index.js" defer></script>
+<script src="data/generated/glossary-data.js" defer></script>
+<script src="data/sites.js" defer></script>
+<script src="assets/shared/site-nav.js" defer></script>
+<script src="assets/shared/glossary.js" defer></script>
+<script src="assets/lab/lab.js" defer></script>
+</head>
+<body class="lab">
+<header class="hero">
+<div class="sitenav"></div>
+<p class="tag">LAB · 실험 보관함</p>
+<h1>테스트 랩</h1>
+<p class="lead">학습 기록이 아니라 연출과 화면 기술을 시험해 본 페이지를 모아 둔다. 실험은 언제든 바뀌거나 깨질 수 있다.</p>
+</header>
+<div class="body">
+<nav class="rail" data-toc aria-label="이 페이지의 목차">
+<b>목차</b>
+<a href="#lab-list" data-tags="실험 목록 테스트">실험 목록</a>
+<a href="#lab-3d" data-tags="3D CSS3D 스크롤 카메라">3D 테스트</a>
+<a href="#lab-code" data-tags="코드 연출 터미널 vim">코드 테스트</a>
+<a href="#lab-add" data-tags="실험 추가 등록">새 실험 추가</a>
+</nav>
+<main>
+
+<section id="lab-list">
+<h2><span>01</span>실험 목록</h2>
+<div class="bench">
+
+<article class="exp" id="lab-3d">
+<a class="pv pv-3d" href="3d-test.html" aria-label="3D 테스트 열기"><div class="floor"></div><div class="sky"><i>DEV</i><i>STEPS</i></div></a>
+<div class="info">
+<p class="id">EXP-01 · 3d-test.html</p>
+<h3>3D 테스트</h3>
+<p>긴 길 위로 카메라가 날아가는 3D 스크롤을 라이브러리 없이 CSS 3D로 따라 한다.</p>
+<dl>
+<dt>시험하는 것</dt><dd>스크롤 진행도에 따른 기울기와 이동, 입체 글자, 구간 정면 보기, 목차 선 SVG</dd>
+<dt>조작</dt><dd>스크롤, 구간 클릭, Esc, ←/→</dd>
+</dl>
+<a class="go" href="3d-test.html">실험 열기 →</a>
+</div>
+</article>
+
+<article class="exp" id="lab-code">
+<a class="pv pv-code" href="code-test.html" aria-label="코드 테스트 열기"><pre data-no-gl></pre></a>
+<div class="info">
+<p class="id">EXP-02 · code-test.html</p>
+<h3>코드 테스트</h3>
+<p>작업 중인 cmd 화면처럼 계산 결과가 쏟아지는 연출이다. 값은 실제로 계산하지만 의미는 없다.</p>
+<dl>
+<dt>시험하는 것</dt><dd>연출 다섯 가지와 2분 안팎의 무작위 변주, 키 한 번에 한 글자씩 써지는 수정 모드</dd>
+<dt>조작</dt><dd>1~5 연출 전환, 아무 키로 수정 모드, Enter로 복귀, 브라우저 뒤로 가기로 나가기</dd>
+</dl>
+<a class="go" href="code-test.html">실험 열기 →</a>
+</div>
+</article>
+
+</div>
+</section>
+
+<section id="lab-add">
+<h2><span>02</span>새 실험 추가</h2>
+<ol class="steps">
+<li><code>guide/</code>에 새 HTML을 만들고 공용 머리말 묶음을 기존 페이지와 같은 순서로 넣는다.</li>
+<li><code>data/sites.js</code>의 <code>lab</code> 사이트 <code>pages</code>에 한 줄을 추가한다.</li>
+<li>이 페이지의 실험 목록에 카드 하나를 추가하고, <code>tools</code>에서 <code>npm run build</code>와 <code>npm run check</code>를 실행한다.</li>
+</ol>
+</section>
+
+</main>
+</div>
+</body>
+</html>

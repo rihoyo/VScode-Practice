@@ -132,5 +132,11 @@ window.GLOSSARY_DATA = [
   {"match":["대역폭","Bandwidth"],"name":"대역폭","say":"대역폭","full":"Bandwidth","literal":"통신 폭","desc":"단위 시간에 보낼 수 있는 데이터의 양이다."},
   {"match":["CCNA"],"name":"CCNA","say":"씨씨엔에이","full":"Cisco Certified Network Associate","literal":"시스코 공인 네트워크 어소시에이트","desc":"시스코의 입문급 네트워크 자격이다."},
   {"match":["CompTIA"],"name":"CompTIA","say":"컴티아","full":"Computing Technology Industry Association","literal":"컴퓨팅 기술 산업 협회","desc":"IT 자격을 운영하는 미국 단체다."},
-  {"match":["Network+"],"name":"Network+","say":"네트워크 플러스","full":"CompTIA Network+","literal":"컴티아 네트워크 플러스","desc":"장비 제조사에 치우치지 않은 네트워크 기초 자격이다."}
+  {"match":["Network+"],"name":"Network+","say":"네트워크 플러스","full":"CompTIA Network+","literal":"컴티아 네트워크 플러스","desc":"장비 제조사에 치우치지 않은 네트워크 기초 자격이다."},
+  {"match":["패리티"],"name":"패리티","say":"패리티","full":"Parity","literal":"짝 맞춤","desc":"여러 디스크의 내용으로 계산해 두는 복구 정보이며, 디스크 하나가 사라져도 나머지와 함께 원래 내용을 다시 계산한다."},
+  {"match":["SnapRAID"],"name":"SnapRAID","say":"스냅레이드","full":"Snapshot RAID","literal":"찍어 두는 RAID","desc":"여러 데이터 디스크의 패리티를 별도 디스크에 정해진 때마다 계산해 두는 백업·복구 프로그램이다."},
+  {"match":["PAR2"],"name":"PAR2","say":"파투","full":"Parity Archive 2","literal":"패리티 보관 파일 2판","desc":"파일 옆에 복구 데이터를 만들어 두고 손상된 부분을 고치는 파일 형식이다."},
+  {"match":["ReFS"],"name":"ReFS","say":"레프스","full":"Resilient File System","literal":"회복력 있는 파일 시스템","desc":"체크섬으로 손상을 찾고, 미러·패리티 공간 위에서는 자동으로 고치는 Microsoft의 파일 시스템이다."},
+  {"match":["robocopy"],"name":"robocopy","say":"로보카피","full":"Robust File Copy","literal":"튼튼한 파일 복사","desc":"Windows에 기본으로 들어 있는 폴더 복사·미러링 명령이다."},
+  {"match":["랜섬웨어"],"name":"랜섬웨어","say":"랜섬웨어","full":"Ransomware","literal":"몸값 요구 프로그램","desc":"파일을 암호화해 쓸 수 없게 만든 뒤 풀어 주는 대가로 돈을 요구하는 악성 프로그램이다."}
 ];
