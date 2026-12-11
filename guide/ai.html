@@ -18,6 +18,7 @@
 <script src="assets/ai/ai-memory.js" defer></script>
 <script src="assets/ai/ai-where.js" defer></script>
 <script src="assets/ai/ai-token.js" defer></script>
+<script src="assets/ai/ai-status.js" defer></script>
 </head>
 <body class="ai">
 <header class="hero">
@@ -55,6 +56,7 @@
 <a class="sub" href="#lab-exec" data-tags="실습 자동화 CI headless">실습 6 자동 실행</a>
 <a href="#ai-plans" data-tags="요금제 플랜 Pro Max Plus Business">10. 플랜별 기능</a>
 <a href="#ai-updates" data-tags="업데이트 변경기록 2026-11-24">11. 2026-11-24 업데이트</a>
+<a class="sub" href="#ai-status" data-tags="상태 장애 오류 실시간 status">실시간 상태</a>
 <a href="#ai-sources" data-tags="출처 확인">12. 출처와 확인 방법</a>
 <a href="#notes" data-tags="주석 기준 출처">주석</a>
 </nav></aside>
@@ -377,6 +379,12 @@ sandbox_mode    = "workspace-write"</pre>
 <p>2026-11-24 기준으로 Claude Code는 <b>2.1.331</b>(11-23), Codex CLI는 <b>0.172.0</b>(11-24)까지 나왔다. 각 줄의 오른쪽에 "그래서 무엇이 달라지나"를 붙였다.<sup class="fn" data-fn="ai-asof"></sup></p>
 <div class="upd" id="upd"></div>
 <p>곧 바뀔 일도 있다. 관리형 플러그인 마켓플레이스는 2026-11-30 이후 기본으로 자동 갱신된다.<sup class="fn" data-fn="ai-future"></sup></p>
+<h3 id="ai-status">실시간 서비스 상태</h3>
+<p>두 회사의 공식 상태 페이지에서 지금 상태와 최근 장애를 직접 불러온다. 페이지를 열 때와 5분마다 새로 읽는다. 위의 업데이트 기록과 달리 <b>새 기능이 아니라 오류와 장애</b>를 알려 준다. 장애 설명은 원문(영어)으로 보이고, 항목에 마우스를 올리면 구글 번역으로 옮긴 한국어가 뜬다.<sup class="fn" data-fn="ai-status-basis"></sup><sup class="fn" data-fn="ai-status-tr"></sup></p>
+<div class="stat" id="stat" data-no-gl>
+<div class="stat-bar"><button type="button" id="stat-re">지금 새로 읽기</button><span id="stat-at">불러오는 중</span></div>
+<div class="stat-cols" id="stat-cols"></div>
+</div>
 </section>
 
 <section id="ai-sources" class="ch">
@@ -405,6 +413,8 @@ sandbox_mode    = "workspace-write"</pre>
 <li data-fn="ai-slash">표의 슬래시 명령은 2026-11-24 점검 기준으로 정리했다. 마스터가 실제 화면에서 직접 확인하기 전까지는 확인 전이다.</li>
 <li data-fn="ai-plan-basis">요금과 한도는 2026-11-24에 공식 페이지를 읽고 정리한 값이다. 페이지에서 읽히지 않은 칸은 <b>?</b>로 두었고, 한도는 고정 수치가 아니라 추정치다. 결제 전에 공식 요금 페이지에서 다시 확인한다.</li>
 <li data-fn="ai-future">Claude Code 변경 기록에 적힌 예고다. 검색 결과에는 Opus 4.8 빠른 모드가 11-30에 제거된다는 내용도 있었지만 공식 페이지에서 확인하지 못해 확인 전으로 둔다.</li>
+<li data-fn="ai-status-basis">OpenAI는 <a href="https://status.openai.com/">status.openai.com</a>, Anthropic은 <a href="https://status.claude.com/">status.claude.com</a>의 공개 API(<code>/api/v2/summary.json</code>, <code>/api/v2/incidents.json</code>)를 읽는다. 마스터가 알려 준 RSS(<code>status.openai.com/feed.rss</code>)는 같은 장애 목록이지만, 다른 사이트에서 읽는 것을 허용하지 않아 이 페이지(파일로 열기)에서는 직접 불러올 수 없다. 2026-12-11에 두 API가 허용하는 것을 확인했다. 인터넷이 끊겼거나 상태 페이지 형식이 바뀌면 불러오지 못하며, 그때는 링크로 직접 연다. RSS 구독 앱에는 feed.rss 주소를 그대로 넣어도 된다.</li>
+<li data-fn="ai-status-tr">번역은 구글 번역의 공개 웹 주소(<code>translate.googleapis.com</code>, client=gtx)로 한다. 공식 유료 API가 아니어서 예고 없이 바뀌거나 막힐 수 있고, 기계 번역이라 뜻이 어긋날 수 있다. 마우스를 올린 항목의 제목과 마지막 설명만 보내며, 같은 문장은 한 번만 요청한다. 2026-12-11에 이 주소가 다른 사이트의 요청을 허용하는 것을 확인했다.</li>
 </ol>
 </section>
 

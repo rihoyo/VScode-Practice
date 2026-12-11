@@ -35,7 +35,7 @@ guide/
 │  ├─ lab/                테스트 랩: lab.css, lab.js(코드 미리보기 줄)
 │  ├─ lab3d/              3D 테스트 페이지: lab3d.css, lab3d.js(구간 내용 SECTIONS, 카메라, d3 그래프)
 │  ├─ codetest/           코드 테스트 페이지: codetest.css, codetest.js(연출 엔진·변주·수정 모드), codetest-scenes.js(연출 다섯 가지), codetest-code.js(수정 모드 코드 50개)
-│  └─ ai/                 AI 페이지: ai.css, ai.js(실습 여섯 개 LABS, 플랜 표 렌더), ai-memory.js(7장 기억 시뮬레이터), ai-where.js(7장 어디서 도느냐 흐름 `ENVS`, 닿는 범위 표 `REACH`, 원본→환경 그림), ai-token.js(3장 토큰 계산기. `vendor/tokenizer-*.js`를 처음 쓸 때 불러오고, 그 파일은 `npm run build`가 gpt-tokenizer에서 복사해)
+│  └─ ai/                 AI 페이지: ai.css, ai.js(실습 여섯 개 LABS, 플랜 표 렌더), ai-memory.js(7장 기억 시뮬레이터), ai-where.js(7장 어디서 도느냐 흐름 `ENVS`, 닿는 범위 표 `REACH`, 원본→환경 그림), ai-status.js(11장 실시간 서비스 상태: status.claude.com·status.openai.com의 `/api/v2/summary.json`·`incidents.json`을 열 때와 5분마다 읽음. RSS feed.rss는 CORS가 없어 file://에서 못 읽으니 쓰지 마. 보여 줄 구성요소는 `SRC`의 `pick`. 장애 항목에 마우스를 올리면(포커스 포함) 구글 번역 공개 주소 `translate.googleapis.com/translate_a/single?client=gtx`로 제목·마지막 설명을 한국어로 옮겨 `.tr-tip`에 띄우고 `CACHE`로 한 번만 요청해. 비공식 주소라 막히면 실패 문구가 떠), ai-token.js(3장 토큰 계산기. `vendor/tokenizer-*.js`를 처음 쓸 때 불러오고, 그 파일은 `npm run build`가 gpt-tokenizer에서 복사해)
 ├─ data/                  사람이 고치는 데이터 층
 │  ├─ sites.js            메인 페이지와 하위 페이지 목록(드롭다운·탭·키워드 페이지가 읽는다)
 │  ├─ map-data.js         기술 연결 지도의 노드와 연결
