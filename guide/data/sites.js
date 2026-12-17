@@ -16,7 +16,7 @@ window.SITE_CONFIG = {
     { id: 'windows', name: 'Windows 공부', d: '내 PC 관리 · 대용량 백업부터', c: '#3a96dd', pages: [
       { href: 'windows.html', name: 'Windows 홈' },
     ] },
-    { id: 'network', name: '네트워크', d: '구조 설계와 자격 시험 · 도면으로 보는 노트', c: '#1d6fb8', pages: [
+    { id: 'network', name: '네트워크', d: '신입 진로와 8주 실습 · 구조 설계와 자격 시험', c: '#1d6fb8', pages: [
       { href: 'network.html', name: '네트워크 홈' },
     ] },
     { id: 'ai', name: 'AI', d: 'Claude Code · Codex 사용법, 컨텍스트와 하네스, 실습과 플랜 비교', c: '#e9855f', pages: [

@@ -35,11 +35,25 @@ const MAP_DATA = {
       desc: '움직이는 그래프를 그리는 라이브러리다. 이 지도에서 노드가 밀고 당기며 움직이는 물리 계산을 맡는다.' },
     skills: { name: 'AI 스킬', glyph: 'skl', x: -560, y: 220, c: '#f9a8d4', link: 'github.html#skill-use',
       desc: 'AI에게 특정 작업의 방법을 알려 주는 설명서 묶음이다. GitHub에서 가져와 설치한다.' },
+    packetTracer: { name: 'Packet Tracer', glyph: 'PT', x: 780, y: -290, c: '#67e8f9', link: 'network.html#net-roadmap',
+      desc: '스위치와 라우터를 가상으로 연결해 네트워크 장애를 재현하고 복구하는 연습 도구다.' },
     next: { name: '다음 배울 것', glyph: '?', x: 360, y: 200, c: '#7c8da1', ghost: true,
       desc: '새 기술을 배우면 이 지도에 노드와 연결이 늘어난다. 예: 워크트리, Figma MCP.' },
   },
 
   EDGES: [
+    { id: 'packet-github', a: 'packetTracer', b: 'github', status: 'plan', label: '실습 기록', dist: 280,
+      lead: '가상 사무실에서 해결한 장애를 다른 사람이 재현할 수 있도록 기록한다.',
+      steps: [
+        { d: 1, pkt: '가상 장비', t: 'PC 두 대와 스위치를 연결해 정상 통신을 확인한다.' },
+        { d: 1, pkt: '장애 기록', t: '주소를 바꿔 장애를 만든 뒤 원래대로 복구하고 결과를 README.md에 적는다.' },
+        { d: 1, pkt: 'Push', t: '가상 실습 파일과 기록을 커밋하고 GitHub에 올린다.' },
+      ],
+      what: '실습 파일과 구성도, 장애 기록이 저장소에 남는다.',
+      why: '면접에서 문제를 좁혀 간 순서와 복구 근거를 보여 주기 위해서다.',
+      how: '가상 통신 실습 → 장애 기록 → 커밋 → Push',
+      ok: '저장소에서 실습 파일과 변경 전후 기록을 함께 볼 수 있다.',
+      link: 'network.html#net-apply' },
     { id: 'vscode-git', a: 'vscode', b: 'git', status: 'done', label: '소스 제어', dist: 300,
       lead: 'VS Code가 Git을 직접 처리하는 것이 아니다. 버튼 뒤에서 PC에 설치된 Git을 불러서 쓴다.',
       steps: [

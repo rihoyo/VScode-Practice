@@ -43,5 +43,11 @@
   {"match":["대역폭","Bandwidth"],"name":"대역폭","say":"대역폭","full":"Bandwidth","literal":"통신 폭","desc":"단위 시간에 보낼 수 있는 데이터의 양이다."},
   {"match":["CCNA"],"name":"CCNA","say":"씨씨엔에이","full":"Cisco Certified Network Associate","literal":"시스코 공인 네트워크 어소시에이트","desc":"시스코의 입문급 네트워크 자격이다."},
   {"match":["CompTIA"],"name":"CompTIA","say":"컴티아","full":"Computing Technology Industry Association","literal":"컴퓨팅 기술 산업 협회","desc":"IT 자격을 운영하는 미국 단체다."},
-  {"match":["Network+"],"name":"Network+","say":"네트워크 플러스","full":"CompTIA Network+","literal":"컴티아 네트워크 플러스","desc":"장비 제조사에 치우치지 않은 네트워크 기초 자격이다."}
+  {"match":["Network+"],"name":"Network+","say":"네트워크 플러스","full":"CompTIA Network+","literal":"컴티아 네트워크 플러스","desc":"장비 제조사에 치우치지 않은 네트워크 기초 자격이다."},
+  {"match":["NOC"],"name":"NOC","say":"엔오씨","full":"Network Operations Center","literal":"네트워크 운영 센터","desc":"통신망을 감시하고 장애가 생기면 영향을 확인해 담당자에게 알리는 곳이다."},
+  {"match":["Packet Tracer"],"name":"Packet Tracer","say":"패킷 트레이서","full":"Cisco Packet Tracer","literal":"패킷 추적기","desc":"실제 장비 없이 가상 PC와 스위치, 라우터를 연결해 통신을 연습하는 프로그램이다."},
+  {"match":["DHCP"],"name":"DHCP","say":"디에이치씨피","full":"Dynamic Host Configuration Protocol","literal":"동적 호스트 구성 규약","desc":"PC에 IP 주소와 서브넷 마스크, 게이트웨이 같은 설정을 자동으로 나눠 주는 규약이다."},
+  {"match":["스위치"],"name":"스위치","say":"스위치","full":"Switch","literal":"교환기","desc":"같은 네트워크에서 목적지 MAC 주소를 보고 데이터를 보낼 포트를 고르는 장비다."},
+  {"match":["라우터"],"name":"라우터","say":"라우터","full":"Router","literal":"경로 지정기","desc":"서로 다른 네트워크 사이에서 목적지 IP 주소에 따라 패킷을 보낼 길을 고르는 장비다."},
+  {"match":["ping"],"name":"ping","say":"핑","full":"ping","literal":"응답 확인","desc":"대상에 확인 요청을 보내 응답 여부와 왕복 시간을 살피는 명령이다."}
 ]

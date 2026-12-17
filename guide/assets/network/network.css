@@ -115,3 +115,22 @@ table.ruled{width:100%;border-collapse:collapse;margin:.8rem 0 0;font-size:.9rem
 .flowv b{display:block;color:var(--ink-strong)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 :root{--fn:#b45309} /* 주석 번호 색(밝은 바탕에서 읽히도록) */
+
+/* 신입 가이드 */
+.weeks{list-style:none;margin:1rem 0;padding:0;border-top:2px solid var(--rule)}
+.weeks li{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:1rem;align-items:baseline;margin:0;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.weeks b{color:#0a4f8a}
+.lab-note{margin:1rem 0;padding:.75rem 1rem;background:var(--panel);border:1px solid var(--line2);border-left:4px solid var(--accent)}
+.lab-note summary{cursor:pointer;color:#0a4f8a;font-weight:700}
+.lab-note[open] summary{padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+.roles td:first-child,.report th{width:22%;font-weight:700;color:var(--ink-strong)}
+.rail a[href="#notes"]{display:block;border-top:2px solid var(--rule);margin-top:.5rem;counter-increment:none}
+.rail a[href="#notes"]::before{content:none}
+@media(min-width:861px){.rail{max-height:calc(100vh - 6rem);overflow-y:auto}}
+@media(max-width:700px){
+  .weeks li{grid-template-columns:1fr;gap:.15rem}
+  .ch .txt,.notes{overflow-wrap:anywhere}
+  .roles th,.roles td,.report th,.report td{padding:.45rem .35rem}
+  .roles td:first-child{width:27%}
+  .lab-note ol{padding-left:1.1rem}
+}

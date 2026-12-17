@@ -22,33 +22,94 @@
 <div class="sitenav"></div>
 <p class="eyebrow">NETWORK ARCHITECTURE <span>ON-PREM · CLOUD · HYBRID</span></p>
 <h1>온라인의 시작<br><em>네트워크 아키텍처</em> 학습</h1>
-<p class="lead">온프레미스와 클라우드, 하이브리드의 구조를 이해하고 설계하고 구축해 자격 시험까지 간다. 확인한 단계만 완료로 표시한다.</p>
+<p class="lead">국내 신입 공고를 읽고 내 PC에서 첫 통신 실습을 시작한다. 가상 사무실의 장애를 직접 복구하고 지원서에 담을 기록을 만든다.</p>
 <div class="hud" aria-live="off"><span>NODES <b id="h-n">0</b></span><span>LINKS <b id="h-e">0</b></span><span>⟨k⟩ <b id="h-k">0</b></span><span class="st">예정</span></div>
-<a class="cue" href="#net-intro">학습 순서 ↓</a>
+<a class="cue" href="#net-intro">신입 가이드 시작 ↓</a>
 </header>
 <div class="body">
 <nav class="rail" data-toc aria-label="이 페이지의 목차">
 <b>목차</b>
-<a href="#net-intro" data-tags="네트워크 개념 학습순서">학습 순서</a>
+<a href="#net-intro" data-tags="네트워크 엔지니어 신입 취업 진로 비전공자 관제 NOC 기술지원 유지보수 학습순서">국내 신입 진입 경로</a>
+<a href="#net-lab" data-tags="네트워크 초보 실습 Windows ipconfig ping DNS nslookup 게이트웨이">오늘의 첫 실습</a>
+<a href="#net-roadmap" data-tags="네트워크 로드맵 8주 Packet Tracer VLAN DHCP 고용24 내일배움카드 국비지원">퇴근 후 8주 계획</a>
 <a href="#net-model" data-tags="네트워크 OSI TCP/IP 계층">계층 모델</a>
 <a href="#net-math" data-tags="네트워크 IP 서브넷 CIDR 계산">주소와 서브넷 계산</a>
 <a href="#net-onprem" data-tags="네트워크 온프레미스 VLAN 방화벽">온프레미스 구조</a>
 <a href="#net-cloud" data-tags="네트워크 클라우드 VPC 구조">클라우드 구조</a>
 <a href="#net-hybrid" data-tags="네트워크 하이브리드 VPN 전용선">하이브리드 연결</a>
 <a href="#net-design" data-tags="네트워크 설계 순서">설계 순서</a>
-<a href="#net-cert" data-tags="네트워크 자격증 시험">자격 시험</a>
+<a href="#net-cert" data-tags="네트워크 자격증 시험 CCNA 네트워크관리사 2급">자격 시험</a>
+<a href="#net-apply" data-tags="네트워크 취업 이력서 포트폴리오 면접 장애대응 장애보고서">포트폴리오와 지원</a>
+<a href="#notes" data-tags="주석">주석</a>
 <a class="kwlink" href="keywords.html">키워드 검색 →</a>
 </nav>
 <main>
 <section id="net-intro" class="ch">
 <div class="no">01</div>
 <div class="txt">
-<h2>학습 순서</h2>
-<p>순서는 <b>계층 모델 → 주소 계산 → 온프레미스 → 클라우드 → 하이브리드 → 설계 → 자격 시험</b>이다. 서버 쪽 기초는 <a href="linux.html">리눅스</a>와 함께 본다.</p>
+<h2>국내 신입 진입 경로</h2>
+<p>네트워크 엔지니어는 PC와 서버가 서로 통하도록 장비를 연결하고, 통신이 끊기면 어느 구간에서 문제가 생겼는지 찾는다. 처음에는 <b>내 PC에서 웹사이트까지 가는 길을 설명하고, 가상 사무실에서 장애 한 건을 복구하는 것</b>을 목표로 잡는다.</p>
+<p>오늘은 <a href="#net-lab">내 PC 연결 확인</a>을 먼저 해 본다. 그다음 <a href="https://www.work24.go.kr/cm/main.do">고용24</a>의 <b>채용정보 → 채용정보 상세검색</b>에서 출퇴근 가능한 지역과 신입을 선택하고 다음 검색어를 하나씩 넣는다.</p>
+<table class="ruled roles">
+<thead><tr><th>검색어</th><th>처음 맡을 수 있는 일</th><th>공고에서 확인할 조건</th></tr></thead>
+<tbody>
+<tr><td>네트워크 관제<br>NOC</td><td>알림이 오면 영향받는 사용자와 장비를 확인하고 조치 내역을 다음 담당자에게 넘긴다.</td><td>야간·교대 일정, 직접 조치하는 범위</td></tr>
+<tr><td>네트워크 구축<br>기술지원</td><td>고객사에 스위치를 설치하고 포트를 설정한 뒤 PC가 연결되는지 시험한다.</td><td>외근 지역, 운전면허, 야간 작업</td></tr>
+<tr><td>네트워크 운영<br>유지보수</td><td>장비 상태를 점검하고 사용자 문의를 재현해 설정 변경 전후를 기록한다.</td><td>고객사 상주 여부, 당직, 장비 설정 기회</td></tr>
+</tbody>
+</table>
+<p><b>공고 5개를 비교한다.</b> 회사별로 필수 조건과 우대 조건을 두 칸에 나눠 적는다. 예를 들어 하이라인닷넷 신입 공고는 네트워크 기초와 실제 운전 가능 여부를 필수로, 관련 자격증과 전공을 우대로 뒀다. 관제 공고에는 교대 가능 여부가 들어가기도 한다.<sup class="fn" data-fn="jobs"></sup></p>
+<p>교대 근무가 가능하고 원인을 좁혀 전달하는 일이 맞으면 관제부터 살핀다. 장비를 직접 연결하고 설정하는 일이 맞으면 구축·기술지원 공고부터 본다. 두 쪽 모두 아래 실습으로 시작할 수 있다.</p>
+</div>
+</section>
+<section id="net-lab" class="ch">
+<div class="no">02</div>
+<div class="txt">
+<h2>오늘의 첫 실습</h2>
+<p>브라우저에서 사이트가 열리지 않는다고 가정한다. Windows에서 <kbd>Win + R</kbd>을 누르고 <code>cmd</code>를 입력한 뒤 Enter를 누른다. 아래 명령은 현재 설정을 바꾸지 않고 결과만 보여 준다.<sup class="fn" data-fn="cmd"></sup></p>
+<ol class="flowv">
+<li><b>내 주소와 출구를 찾는다.</b><code>ipconfig /all</code>을 실행한다. 연결 중인 Wi-Fi 또는 이더넷에서 IPv4 주소, 서브넷 마스크, 기본 게이트웨이, DNS 서버를 적는다. 게이트웨이는 다른 네트워크로 나가는 출구다.</li>
+<li><b>출구까지 응답이 오는지 본다.</b>기본 게이트웨이가 <code>192.168.1.1</code>이면 <code>ping 192.168.1.1</code>을 입력한다. 숫자는 내 화면의 값으로 바꾼다. 응답 시간과 손실률을 읽는다. 시간 초과만으로 장애를 확정할 수는 없다. 장비가 이 요청에 응답하지 않도록 설정됐을 수도 있다.</li>
+<li><b>사이트 이름이 주소로 바뀌는지 본다.</b><code>nslookup example.com</code>을 실행한다. 위쪽은 질문을 받은 DNS 서버이고 아래쪽은 조회한 도메인의 응답이다. 아래에 주소가 나오면 이름 조회에 성공한 것이다.</li>
+<li><b>실제 페이지를 열어 본다.</b>브라우저에서 <a href="https://example.com/">example.com</a>을 연다. <strong>Example Domain</strong>이 보이면 웹 접속까지 확인한 것이다.</li>
+</ol>
+<details class="lab-note"><summary>이름 조회만 실패했다면?</summary>
+<p>게이트웨이가 응답했다면 PC에서 출구까지는 통신했다. <code>nslookup www.cisco.com</code>으로 다른 이름도 조회한다. 둘 다 시간 초과라면 DNS 서버 주소와 그 서버까지의 연결을 먼저 확인한다. 주소가 나오는데 웹만 실패하면 브라우저 오류 문구와 다른 사이트의 접속 결과를 기록한다.</p>
+</details>
+<p>완료 기준은 “게이트웨이는 응답했고 이름 조회에서 시간 초과가 났다. 다른 도메인도 같은지 확인하겠다”처럼 <b>확인한 사실과 다음 검사</b>를 한 문장으로 말하는 것이다.</p>
+</div>
+</section>
+<section id="net-roadmap" class="ch">
+<div class="no">03</div>
+<div class="txt">
+<h2>퇴근 후 8주 계획</h2>
+<p>주 4일, 하루 1시간을 가정한 예시다. 한 시간 중 15분은 원리를 읽고 35분은 직접 해 본다. 마지막 10분에는 관찰한 결과를 적는다. 막힌 주에는 같은 실습을 빈 화면에서 다시 해 본다.</p>
+<ol class="weeks">
+<li><b>1주 · 통신 경로</b><span><a href="#net-model">계층 모델</a>을 보며 내 PC → 공유기 → 웹 서버를 그린다. 이름 조회와 웹 접속을 따로 시험한 이유를 설명한다.</span></li>
+<li><b>2주 · 주소 계산</b><span><a href="#net-math">서브넷 계산기</a>에 <code>192.168.10.10/26</code>을 넣는다. 같은 범위에서 쓸 수 있는 주소가 .1부터 .62까지인 이유와 .70이 속한 다음 대역을 찾는다.</span></li>
+<li><b>3주 · 장비 연결</b><span>아래 가상 실습대로 PC 두 대를 스위치에 연결한다. 한 대의 주소를 바꾸기 전과 후의 통신 결과를 비교한다.</span></li>
+<li><b>4주 · 부서 분리</b><span><a href="#net-onprem">VLAN</a>은 한 스위치에서도 통신 범위를 나누는 기능이다. 두 포트를 VLAN 10과 20에 따로 넣고 통신이 멈추는지 본다. 둘 다 VLAN 10으로 돌려 복구한다.</span></li>
+<li><b>5주 · 경로 연결</b><span>두 번째 스위치와 라우터를 추가한다. 두 망을 <code>192.168.10.0/24</code>와 <code>192.168.20.0/24</code>로 나누고 라우터의 각 연결부에 해당 대역의 .1을 설정해 켠다. 각 PC의 게이트웨이를 해당 .1로 설정하고 서로 응답하는지 본다.</span></li>
+<li><b>6주 · 자동 할당</b><span>가상 서버에서 DHCP로 주소를 나눠 준다. PC의 IP 설정에서 DHCP를 고른 뒤 주소와 게이트웨이가 계획한 값인지 확인한다. DNS 서버의 역할과 비교한다.</span></li>
+<li><b>7주 · 장애 대응</b><span>가상 환경에서 게이트웨이 오류와 VLAN 오류를 한 번에 하나씩 만든다. 어디까지 응답하는지 비교하고 <a href="#net-apply">장애 기록</a>을 두 건 작성한다.</span></li>
+<li><b>8주 · 지원 준비</b><span>처음 모은 공고에서 반복된 조건을 다시 읽는다. 구성도 한 장과 장애 기록으로 2분간 복구 과정을 설명한 뒤 필수 조건이 맞는 신입 공고에 지원한다.</span></li>
+</ol>
+<details class="lab-note" id="net-packet"><summary>3주 실습 · 가상 사무실 만들기</summary>
+<p>Packet Tracer는 화면에서 장비를 연결하고 통신을 시험하는 시뮬레이터다. <a href="https://www.netacad.com/resources/lab-downloads">Cisco 공식 다운로드</a>에서 로그인하고 Windows용을 설치한다. 다음 변경은 모두 시뮬레이터 안에서 한다.</p>
+<ol>
+<li>왼쪽 아래 <b>End Devices → PC</b>에서 PC 두 대를 놓고 <b>Network Devices → Switches → 2960</b>에서 스위치 한 대를 놓는다.</li>
+<li><b>Connections → Copper Straight-Through</b>로 각 PC의 FastEthernet0을 스위치의 Fa0/1, Fa0/2에 하나씩 연결한다. 연결 표시가 초록색으로 바뀔 때까지 기다린다.</li>
+<li>각 PC에서 <b>Desktop → IP Configuration → Static</b>을 연다. PC0은 <code>192.168.10.10</code>, PC1은 <code>192.168.10.20</code>, 마스크는 둘 다 <code>255.255.255.0</code>으로 입력한다. 같은 망이라 게이트웨이는 비워 둔다.</li>
+<li>PC0의 <b>Desktop → Command Prompt</b>에서 <code>ping 192.168.10.20</code>을 실행한다. 처음에 응답이 빠지면 다시 실행한다. <code>Reply from</code>이 보이면 성공이다.</li>
+<li>PC1을 <code>192.168.20.20</code>으로 바꾸고 PC0에서 <code>ping 192.168.20.20</code>을 시험한다. 다른 망으로 갈 라우터가 없어 실패한다. PC1 주소를 원래대로 복구하고 원래 주소로 다시 응답을 받은 뒤 <b>File → Save As</b>로 실습 파일을 저장한다.</li>
+</ol>
+</details>
+<p>혼자 장비 설정에서 막히면 <a href="https://www.work24.go.kr/cm/main.do">고용24</a>에서 <b>직업능력개발 → 훈련 찾기·신청 → 훈련 통합검색</b>을 열고 ‘네트워크 구축’과 ‘CCNA’를 각각 검색한다. 내일배움카드 지원 대상과 자비부담액, 수업 시간, 개인별 장비 실습 시간, 장애 복구 과제 유무를 비교한다.</p>
+<p>첫 지원에 필요한 기초를 익힌 뒤에는 <a href="linux.html">리눅스</a>에서 서버의 연결 상태를 확인하고, <a href="#net-cloud">클라우드</a>와 <a href="#net-hybrid">하이브리드 연결</a>로 실습 범위를 넓힌다.</p>
 </div>
 </section>
 <section id="net-model" class="ch">
-<div class="no">02</div>
+<div class="no">04</div>
 <div class="txt">
 <h2>계층 모델</h2>
 <table class="ruled">
@@ -60,11 +121,11 @@
 <tr><td>2 데이터 링크 · 1 물리</td><td>네트워크 접근</td><td>MAC 주소, 스위칭, 케이블</td></tr>
 </tbody>
 </table>
-<p class="cap">표 2-1 · 계층별 대응</p>
+<p class="cap">표 4-1 · 계층별 대응</p>
 </div>
 </section>
 <section id="net-math" class="ch">
-<div class="no">03</div>
+<div class="no">05</div>
 <div class="txt">
 <h2>주소와 서브넷 계산</h2>
 <p>IPv4 주소는 32비트이고, CIDR 표기의 <code>/n</code>은 앞의 n비트가 네트워크 부분이라는 뜻이다. 남는 호스트 부분이 <code>32 − n</code>비트이므로 주소 개수와 장비에 쓰는 주소 개수는 다음과 같다.</p>
@@ -86,12 +147,12 @@
 <tr><td><code>/28</code></td><td>16</td><td>14</td></tr>
 </tbody>
 </table>
-<p class="cap">표 3-1 · 자주 쓰는 접두사 길이</p>
+<p class="cap">표 5-1 · 자주 쓰는 접두사 길이</p>
 <p>클라우드는 서브넷마다 몇 개의 주소를 예약하므로 쓸 수 있는 개수가 이보다 적다. 서비스별 예약 규칙은 공식 문서로 확인한다.</p>
 </div>
 </section>
 <section id="net-onprem" class="ch">
-<div class="no">04</div>
+<div class="no">06</div>
 <div class="txt">
 <h2>온프레미스 구조</h2>
 <ul>
@@ -103,7 +164,7 @@
 </div>
 </section>
 <section id="net-cloud" class="ch">
-<div class="no">05</div>
+<div class="no">07</div>
 <div class="txt">
 <h2>클라우드 구조</h2>
 <p>클라우드는 가상 네트워크 안에 서브넷, 라우팅, 보안 규칙을 소프트웨어로 만든다. 이름만 다르고 개념은 비슷하다.</p>
@@ -115,11 +176,11 @@
 <tr><td>트래픽 허용 규칙</td><td>보안 그룹</td><td>네트워크 보안 그룹</td><td>방화벽 규칙</td></tr>
 </tbody>
 </table>
-<p class="cap">표 5-1 · 서비스별 용어 대응</p>
+<p class="cap">표 7-1 · 서비스별 용어 대응</p>
 </div>
 </section>
 <section id="net-hybrid" class="ch">
-<div class="no">06</div>
+<div class="no">08</div>
 <div class="txt">
 <h2>하이브리드 연결</h2>
 <p>온프레미스와 클라우드를 잇는 방식은 크게 두 가지다. <b>사이트 간 VPN</b>은 인터넷 위에 암호화된 터널을 만들어 빠르게 구축하고, <b>전용선</b>은 통신사 회선으로 대역폭과 지연을 안정적으로 확보한다. 경로 정보 교환에는 보통 BGP를 쓴다.</p>
@@ -134,11 +195,11 @@
 <path class="ln" d="M210 118H430"/><text class="s" x="320" y="138" text-anchor="middle">전용선</text>
 <text class="s" x="320" y="176" text-anchor="middle">두 쪽의 IP 대역은 겹치지 않아야 한다</text>
 </svg>
-<p class="cap">그림 6-1 · 하이브리드 연결 구성</p>
+<p class="cap">그림 8-1 · 하이브리드 연결 구성</p>
 </div>
 </section>
 <section id="net-design" class="ch">
-<div class="no">07</div>
+<div class="no">09</div>
 <div class="txt">
 <h2>설계 순서</h2>
 <ol class="flowv">
@@ -151,12 +212,15 @@
 </div>
 </section>
 <section id="net-cert" class="ch">
-<div class="no">08</div>
+<div class="no">10</div>
 <div class="txt">
 <h2>자격 시험</h2>
+<p>목표 공고의 필수 자격부터 확인한다. 따로 지정하지 않았다면 국내 기초를 필기와 실기로 점검할 때는 <b>네트워크관리사 2급</b>, Cisco 장비 설정과 장애 분석을 깊게 연습할 때는 <b>CCNA</b>를 첫 목표로 고를 수 있다. 두 시험은 순서대로 치를 필요가 없다.<sup class="fn" data-fn="exam"></sup></p>
+<p>네트워크관리사 2급은 국가공인 민간자격이다. 필기 응시 제한이 없고 필기 합격일로부터 2년 이내에 실기에 응시할 수 있다. CCNA를 고르면 공식 시험 범위에서 실습한 항목을 표시하고, 빈 항목부터 가상 장비로 연습한다.</p>
 <table class="ruled">
 <thead><tr><th>단계</th><th>시험</th><th>성격</th><th>상태</th></tr></thead>
 <tbody>
+<tr><td>입문</td><td>네트워크관리사 2급</td><td>국내 네트워크 기초, 장비와 서버 운용</td><td><span class="st">예정</span></td></tr>
 <tr><td>입문</td><td>CompTIA Network+</td><td>네트워크 공통 기초</td><td><span class="st">예정</span></td></tr>
 <tr><td>입문</td><td>Cisco CCNA</td><td>스위칭, 라우팅, 장비 설정</td><td><span class="st">예정</span></td></tr>
 <tr><td>클라우드</td><td>AWS Solutions Architect – Associate</td><td>AWS 구조 설계 전반</td><td><span class="st">예정</span></td></tr>
@@ -165,10 +229,35 @@
 <tr><td>전문</td><td>Google Professional Cloud Network Engineer</td><td>Google Cloud 네트워크 설계와 운영</td><td><span class="st">예정</span></td></tr>
 </tbody>
 </table>
-<p class="cap">표 8-1 · 단계별 시험 후보</p>
+<p class="cap">표 10-1 · 단계별 시험 후보</p>
 <p>시험 이름과 범위는 개편될 수 있으므로 응시 전에 공식 안내를 확인한다.</p>
 </div>
 </section>
+<section id="net-apply" class="ch">
+<div class="no">11</div>
+<div class="txt">
+<h2>포트폴리오와 지원</h2>
+<p>공고를 읽고 “내가 직접 해 본 일”과 “아직 배울 일”을 나눈다. 실습 기록에는 <b>개인 모의 실습</b>이라고 적고, 직접 만든 구성도와 설정값을 넣는다. 아래는 5주차 구성을 이용한 장애 보고 예시다.</p>
+<table class="ruled report">
+<tbody>
+<tr><th scope="row">증상</th><td>PC0에서 같은 망의 라우터 .1은 응답하지만 다른 망의 PC1로는 통신할 수 없다.</td></tr>
+<tr><th scope="row">확인</th><td>PC0의 기본 게이트웨이는 192.168.10.254다. 구성도와 대조하니 실제 라우터 주소는 192.168.10.1이다.</td></tr>
+<tr><th scope="row">조치</th><td>PC0의 게이트웨이만 192.168.10.1로 수정한다.</td></tr>
+<tr><th scope="row">재검증</th><td>PC0에서 라우터와 PC1 양쪽으로 다시 ping을 보낸다. 두 대상의 응답을 기록하고 변경 전 결과와 비교한다.</td></tr>
+</tbody>
+</table>
+<p><b>관제 지원</b>이라면 최초 발생 시각, 영향 범위, 누구에게 무엇을 전달했는지 덧붙인다. <b>구축·운영 지원</b>이라면 장비별 포트, 주소표, 원래 설정으로 되돌리는 방법을 덧붙인다.</p>
+<p>모의 실습 폴더에 구성도와 실습 파일을 저장하고 <code>README.md</code>에 재현 순서를 쓴다. <a href="git.html#commit-example">커밋</a>으로 변경을 기록하고 <a href="vscode.html#push">GitHub에 올린다</a>. 공개 자료에는 가상 주소와 직접 만든 예시만 쓴다.</p>
+<details class="lab-note"><summary>면접 연습 · 같은 망은 왜 됐을까?</summary>
+<p>같은 망의 장비에는 PC가 직접 데이터를 보낸다. 다른 망으로 가는 데이터는 이번 구성에서 기본 게이트웨이를 거친다. 따라서 게이트웨이를 잘못 적어도 같은 망의 라우터 주소에는 직접 ping이 닿을 수 있다.</p>
+</details>
+</div>
+</section>
+<section class="notes" id="notes"><h2>주석</h2><ol>
+<li data-fn="jobs">2026년 12월 17일에 확인한 <a href="https://jlab.incruit.com/jobs/2611020000358">하이라인닷넷 신입 공고</a>와 <a href="https://packet.stream/ko/careers/noc-engineer">PacketStream 관제 직무 안내</a>를 예로 들었다. 마감된 공고를 포함하며 지원 조건과 근무 형태는 회사마다 다르다.</li>
+<li data-fn="cmd">명령의 세부 옵션은 Microsoft의 <a href="https://learn.microsoft.com/ko-kr/windows-server/administration/windows-commands/ipconfig">ipconfig</a>, <a href="https://learn.microsoft.com/ko-kr/windows-server/administration/windows-commands/ping">ping</a>, <a href="https://learn.microsoft.com/ko-kr/windows-server/administration/windows-commands/nslookup">nslookup</a> 문서에서 확인한다.</li>
+<li data-fn="exam">응시 자격과 시험 범위는 <a href="https://www.icqa.or.kr/cn/page/network">한국정보통신자격협회</a>와 <a href="https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html">Cisco CCNA 공식 안내</a>에서 확인한다. CCNA는 응시일에 해당하는 출제 범위를 선택한다.</li>
+</ol></section>
 </main>
 </div>
 </body>
