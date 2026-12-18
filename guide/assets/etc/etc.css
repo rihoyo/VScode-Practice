@@ -69,12 +69,12 @@ summary{cursor:pointer;font-weight:700;font-size:.86rem}
 .tip-nav span{font:600 .78rem/2 var(--mono);color:var(--accent);white-space:nowrap}
 .tip-nav a:hover,.tip-nav a:focus-visible{color:var(--accent)}
 #v-claude-70 .sum h3{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem;margin:1.7rem 0 0;padding:.55rem 0;border-bottom:1px solid var(--line2);font:700 1.1rem var(--sans);letter-spacing:0}
-#v-claude-70 .sum small{color:var(--mute);font-size:.78rem;font-weight:500}
 #v-claude-70 .sum ol{padding-left:2.1rem}
 #v-claude-70 .sum li{margin:0;padding:.85rem 0 .85rem .25rem;word-break:keep-all;overflow-wrap:anywhere}
 #v-claude-70 .sum li+li{border-top:1px solid var(--line)}
 #v-claude-70 .sum li::marker{color:var(--accent);font:700 .94rem var(--mono)}
 #v-claude-70 .sum li b{color:var(--ink-strong);font-size:1rem}
+#v-claude-70 .sum li>.one{font-size:.94em}
 #v-claude-70 .sum [id]{scroll-margin-top:5rem}
 #v-claude-70 .sum li:target{background:rgba(var(--acc-rgb),.08)}
 @media(max-width:1100px){
