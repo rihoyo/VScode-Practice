@@ -22,7 +22,7 @@ window.SITE_CONFIG = {
     { id: 'ai', name: 'AI', d: 'Claude Code · Codex 사용법, 컨텍스트와 하네스, 실습과 플랜 비교', c: '#e9855f', pages: [
       { href: 'ai.html', name: 'AI 홈' },
     ] },
-    { id: 'etc', name: '기타 가이드', d: '영상 원본과 핵심 요약 · 과정, 팁, 도구 모음', c: '#f2b33d', pages: [
+    { id: 'etc', name: '기타 가이드', d: '영상과 글의 핵심 요약 · 과정, 팁, 도구 모음', c: '#f2b33d', pages: [
       { href: 'etc.html', name: '기타 가이드 홈' },
     ] },
     { id: 'lab', name: '테스트 랩', d: '실험 보관함 · 3D 스크롤 · 코드 연출', c: '#22d3ee', pages: [
