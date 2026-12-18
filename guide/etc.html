@@ -29,7 +29,7 @@
 <span class="part">AI 영상</span>
 <a href="#v-ai-previs" data-tags="AI영상 프리비즈 블렌더 힉스필드 씨댄스 wan">AI 영상 프리비즈</a>
 <span class="part">AI 코딩 스킬</span>
-<a href="#v-claude-70" data-tags="클로드 Claude Code 팁 70가지 Threads 스레드 qjc.ai CLAUDE.md HANDOFF.md 인계 컨텍스트 TDD MCP 훅 워크트리">Claude Code 실전 팁 70가지</a>
+<a href="#v-claude-70" data-tags="클로드 Claude Code 팁 70가지 Threads 스레드 qjc.ai CLAUDE.md HANDOFF.md 인계 컨텍스트 TDD MCP 훅 워크트리 로그인 프롬프트 단축키 ultrathink Docker 테스트 자동화">Claude Code 실전 팁 70가지</a>
 <a href="#v-skills-13" data-tags="클로드 스킬 13개 비교">인기 스킬 13개 비교</a>
 <a href="#v-skills-8" data-tags="클로드 스킬 8개 쇼츠">스킬 8개 쇼츠</a>
 <a href="#notes" data-tags="주석 기준 출처">주석</a>
@@ -195,83 +195,132 @@
 <li><b>게시일</b>2026-01-19</li>
 <li><b>확인 범위</b>첫 글부터 출처까지 33개 게시물 전체</li>
 </ul>
-<p class="one"><b>어제 내가 남긴 메모</b><br>검색창 거의 다 됨. 내일 마무리.</p>
-<p>‘거의’가 어디까지였더라.</p>
-<p class="one"><b>다시 쓴 메모 · HANDOFF.md</b><br>과일 가게에서 ‘공룡’을 검색하면 안내가 잘 뜬다. 그런데 검색어를 전부 지우면 과일은 돌아오고 안내도 남는다. 내일은 공룡부터 쳐 볼 것.</p>
-<p><small>과일 가게 이야기는 글쓴이의 경험에서 착안한 가상 실습이다.</small></p>
+<nav class="tip-nav" aria-label="Claude Code 팁 주제별 이동">
+<a href="#cc-tips-1"><span>01–05</span>작업을 맡기는 법</a>
+<a href="#cc-tips-6"><span>06–14</span>긴 대화와 작업 인계</a>
+<a href="#cc-tips-15"><span>15–24</span>프로젝트 설정과 입력</a>
+<a href="#cc-tips-25"><span>25–30</span>필요한 MCP만 연결하기</a>
+<a href="#cc-tips-31"><span>31–40</span>자동 검사와 역할 분담</a>
+<a href="#cc-tips-41"><span>41–44</span>어려운 문제와 개발 환경</a>
+<a href="#cc-tips-45"><span>45–51</span>테스트 주도 개발과 보안</a>
+<a href="#cc-tips-52"><span>52–58</span>VS Code 단축키와 요청 문장</a>
+<a href="#cc-tips-59"><span>59–66</span>Git 병렬 작업과 검토 요청</a>
+<a href="#cc-tips-67"><span>67–70</span>오늘 바로 시작하는 방법</a>
+</nav>
+<a href="#claude-thread-notes">참고용 · 글쓴이의 실제 설정과 경험</a>
 </div></div>
 <div class="sum">
-<h2>Claude Code 실전 팁 70가지 · 내일은 공룡부터 쳐 볼 것</h2>
-<p>이 스레드를 다 읽고 나서도 머릿속에 남은 숫자는 딱 하나였다. <b>두 시간.</b></p>
-<p>글쓴이는 한번 대화를 비웠다가, 방금 전까지 뭘 하고 있었는지 다시 설명하느라 두 시간이나 썼다고 한다. 처음엔 나도 의아했다. 만든 파일이 멀쩡히 남아 있는데, 대체 뭘 두 시간이나 설명했을까?<sup class="fn" data-fn="claude-thread"></sup></p>
-<p>과일 가게 검색창 하나를 고친다고 해 보자. 금방 감이 온다.</p>
-<h3>사과만 쳐 보고 퇴근할 뻔했다</h3>
-<p>내가 맡길 일은 간단하다. 손님이 가게에 없는 걸 검색하면 빈 화면에 ‘검색 결과가 없습니다’ 한 줄만 띄우면 된다. Claude에게 그렇게 부탁하고, 일단 ‘사과’를 쳐 본다. 사과가 나온다. 이번엔 ‘공룡’. 안내가 뜬다. 됐다.</p>
-<p>창을 닫으려다 무심코 백스페이스를 두 번 누른다.</p>
-<p class="one"><b>검색 결과가 없습니다</b><br>🍎 사과　🍐 배　🍇 포도</p>
-<p>저기 셋이나 있는데.</p>
-<p>이제 내일 아침의 나에게 “검색창 거의 다 됨”이라는 메모와 이 파일을 넘겨 보자. 아마 또 사과부터 검색할 거다. 버그를 보려면 <b>없는 걸 검색했다가 지워야 한다.</b> 그 두 번의 백스페이스가 어제 메모에서 빠졌다.</p>
-<h3>이번엔 백스페이스 두 번까지 부탁한다</h3>
-<p>다시 시작한다면 VS Code에서 가게 폴더를 열고 터미널에 <code>claude</code>를 입력한다. <a href="ai.html#ai-install">처음 실행하는 법</a>은 따로 정리해 뒀다. 이번에는 대화창에서 <code>/plan</code>을 열고 이렇게 묻는다.</p>
-<p class="one">“‘공룡’을 검색하면 결과가 없다고 떠요. 여기까진 맞아요. 그런데 검색어를 싹 지우면 과일 목록 위에 그 문구가 남아요. 목록 순서는 그대로 두고 문구만 사라지게 하려면 어디를 고치면 될까요? 아직 파일은 건드리지 말아 주세요.”</p>
-<p>계획을 받아 보고 한 가지를 더 부탁한다. “방금 내가 한 대로 ‘공룡’을 썼다가 지우는 테스트부터 만들어 주세요.”</p>
-<p>여기서 보고 싶은 첫 결과는 <b>실패</b>다. 화면에는 분명히 저 문구가 남는데 검사에 통과했다면, 검사도 나처럼 사과만 쳐 보고 퇴근했을지 모른다. 문구가 남아서 실패한 게 맞는지 본 뒤에야 수정을 맡긴다. 통과하면 코드를 정리하고 한 번 더 돌린다. 이게 테스트 주도 개발(TDD)이다.</p>
-<h3>그런데 이걸 매일 설명해야 하나?</h3>
-<p>상품이 잘 팔리는 순서대로 진열돼 있다고 하자. 검색창을 고치든 사진을 바꾸든 그 순서는 지켜야 한다. 그러니 이건 가게 폴더 맨 위의 <code>CLAUDE.md</code>에 쓴다. 파일이 없다면 <code>/init</code>으로 초안부터 만든다.</p>
-<p>반면 오늘 공룡을 입력하다가 어디서 막혔는지는 <code>HANDOFF.md</code>에 쓴다. 내일 고치고 나면 지워도 되는 얘기다. 새 대화에서 이 메모를 읽어 달라고 하면 된다.</p>
-<p><b>다음 달에도 필요한 말인가, 내일 아침에만 필요한 말인가?</b> 나는 이 질문으로 두 파일을 구분한다.</p>
-<h3>다음 날 아침, 딱 한 가지만 물어본다</h3>
-<p class="one">“HANDOFF.md를 읽고 어제 본 문제를 다시 보려면 뭘 해야 하는지 알려 주세요.”</p>
-<p>첫 답이 “검색창을 점검하겠습니다”라면 메모를 다시 쓴다. “공룡을 검색하고 두 글자를 다 지워 보세요”라면 바로 이어 갈 수 있다.</p>
-<p>마지막으로 직접 해 본다. 사과를 치면 사과가, 공룡을 치면 안내가, 두 글자를 지우면 과일 세 개만 보인다. VS Code 소스 제어에서 고친 파일을 골라 커밋한다. 이번엔 내일의 나도 알아보게 쓴다.</p>
-<p class="one"><b>검색어를 지우면 ‘검색 결과가 없습니다’ 문구도 지우기</b></p>
-<details><summary>대화를 비우기 전에 꺼내 보는 명령어 네 가지</summary>
-<p>글쓴이는 작은 일 3~5개를 끝낼 때마다 대화를 정리했다. 그 횟수를 꼭 맞출 필요는 없다. <a href="ai.html#ai-context">지금 대화에 무엇이 남아 있는지</a> 궁금하면 Claude Code 대화창에서 시작한다.</p>
-<div class="tbl"><table>
-<thead><tr><th>지금 드는 생각</th><th>대화창에 입력할 것</th></tr></thead>
-<tbody>
-<tr><td>뭐가 이렇게 자리를 많이 차지하지?</td><td><code>/context</code>로 사용 내역을 본다.</td></tr>
-<tr><td>얘기가 길어졌는데 아직 공룡을 못 고쳤다.</td><td><code>/compact 공룡으로 오류를 재현하는 순서와 실패한 테스트를 남겨 주세요</code>로 요약한다.</td></tr>
-<tr><td>검색은 끝났다. 이제 결제 화면을 보자.</td><td>남은 일을 기록하고 <code>/clear</code>로 새 대화를 시작한다.</td></tr>
-<tr><td>잠깐, 어제 왜 그 방법을 포기했더라?</td><td><code>/resume</code>으로 이전 대화를 찾아본다.</td></tr>
-</tbody></table></div>
-</details>
+<h2>Claude Code 실전 팁 70가지</h2>
+<p class="one">로그인 기능을 맡기는 첫 문장부터 다음 대화에서 일을 이어 가는 방법까지, 원문 33편에 묶여 있던 내용을 순서대로 나눴다. <b>1~70은 이 가이드에서 붙인 번호</b>다.<sup class="fn" data-fn="claude-thread"></sup></p>
+<h3 id="cc-tips-1">작업을 맡기는 법 <small>원문 1~3편</small></h3>
+<ol start="1">
+<li id="cc-tip-1"><b>“로그인 기능 만들어 주세요”만으로 충분할까?</b><br>“로그인 기능을 만들어 주세요”라고 하면 어디까지 만들어야 할지 모호하다. 글쓴이는 Claude Code를 똑똑한 신입 개발자라고 생각하고, 로그인 화면 만들기 → 로그인 성공 확인 → 로그인 유지 순으로 나눠서 맡겼다.</li>
+<li id="cc-tip-2"><b>첫 요청은 눈으로 확인할 수 있게 쓴다</b><br>“이메일과 비밀번호를 입력하는 로그인 화면만 만들어 주세요. 아직 서버에는 연결하지 마세요.” 여기까지 만들면 입력칸과 버튼을 직접 눌러 볼 수 있다.</li>
+<li id="cc-tip-3"><b>로그인 성공과 로그인 유지는 따로 요청한다</b><br>먼저 로그인에 성공하면 서버가 토큰(JWT)을 발급하도록 요청한다. 토큰은 이후 요청에서 누가 로그인했는지 확인할 때 쓴다. 토큰이 만료됐을 때 로그인을 유지할 방법은 그다음에 정한다.</li>
+<li id="cc-tip-4"><b>쇼핑몰 전체를 만들려면 어디부터 시작할까?</b><br>VS Code에서 작업 폴더를 열고 터미널에 <code>claude</code>를 입력한다. Claude Code 대화창이 뜨면 <code>/plan 쇼핑몰을 만들려면 어떤 기능부터 구현할지 순서와 이유를 알려 주세요</code>라고 입력한다. 빠진 단계가 없는지 코드를 고치기 전에 볼 수 있다.</li>
+<li id="cc-tip-5"><b>계획에서 한 단계만 골라 실행한다</b><br>“상품 목록부터 진행하고 장바구니는 나중에 합시다.” 이렇게 범위를 정한다. 터미널에서 <code>Shift+Tab</code>은 여러 권한 모드를 순서대로 바꾸므로 현재 모드 이름을 확인한다.</li>
+</ol>
+<h3 id="cc-tips-6">긴 대화와 작업 인계 <small>원문 4~7편</small></h3>
+<ol start="6">
+<li id="cc-tip-6"><b>처음에 했던 말을 왜 자꾸 잊을까?</b><br>글쓴이는 대화가 길어지자 앞서 정한 방식과 맞지 않는 코드가 나왔다고 했다. 이때 Claude가 한 번에 참고하는 정보가 <a href="ai.html#ai-context">컨텍스트</a>다.</li>
+<li id="cc-tip-7"><b>새 대화를 열기 전에 HANDOFF.md를 쓴다</b><br>글쓴이는 대화를 한 번 비웠다가 방금 전까지 뭘 했는지 설명하는 데만 두 시간을 썼다고 한다. 프로젝트 폴더에 두는 인계 메모 한 장으로 그 수고를 줄일 수 있다.</li>
+<li id="cc-tip-8"><b>‘완료’ 옆에 직접 확인한 결과 남기기</b><br>“로그인 작업 중” 대신 “로그인 화면 완성. 잘못된 이메일을 입력하면 경고가 뜨는 것까지 확인함”이라고 쓰면 다음 대화에서 같은 검사를 처음부터 반복할 일이 줄어든다.</li>
+<li id="cc-tip-9"><b>다음 작업과 건드리면 안 될 곳을 함께 남긴다</b><br>“다음은 로그인 버튼을 서버에 연결하는 일. 화면 디자인은 확정됐으니 그대로 둘 것.” 다음에 무엇부터 시작할지 분명해진다.</li>
+<li id="cc-tip-10"><b>새 채팅을 열면 알아서 읽어 줄까?</b><br>“<code>HANDOFF.md</code>를 읽고 남은 일부터 설명해 주세요.” 이 파일은 사람이 정한 메모라서 파일명만으로 매번 자동으로 읽힌다고 기대하면 곤란하다.</li>
+<li id="cc-tip-11"><b>같은 일을 계속할 때는 /compact를 쓴다</b><br>지금까지의 대화를 요약해 공간을 확보한다. <code>/compact 로그인 오류와 이미 시도한 해결책을 남겨 주세요</code>처럼 보존할 내용을 지정할 수 있다.</li>
+<li id="cc-tip-12"><b>새 주제로 넘어갈 때는 /clear를 쓴다</b><br>인계 메모를 저장한 다음 <code>/clear</code>를 입력한다. 새 대화가 시작된다. 이전 대화를 다시 보고 싶으면 <code>/resume</code>으로 찾는다.</li>
+<li id="cc-tip-13"><b>글쓴이는 몇 번마다 대화를 비웠을까?</b><br>글쓴이는 작은 일 3~5개를 마칠 때마다 대화를 정리했다. 요약을 세 번쯤 하고 나면 새 대화를 시작했다고 한다. 정해진 횟수는 없다.</li>
+<li id="cc-tip-14"><b>사용량은 /context로 확인한다</b><br>글쓴이는 당시 8만~10만 토큰을 넘기면서 답이 느려졌다고 했다. 자신의 환경에서는 <code>/context</code>로 공간을 많이 쓰는 항목을 보고 정리 시점을 정한다.</li>
+</ol>
+<h3 id="cc-tips-15">프로젝트 설정과 입력 <small>원문 8~12편</small></h3>
+<ol start="15">
+<li id="cc-tip-15"><b>반복해서 설명하는 내용은 CLAUDE.md에 쓴다</b><br>최상위 폴더에 <code>CLAUDE.md</code>를 두면 다음 대화에서도 프로젝트 지침으로 읽힌다. 오늘 어디까지 했는지는 앞서 만든 <code>HANDOFF.md</code>에 남긴다.</li>
+<li id="cc-tip-16"><b>무엇을 만드는 프로젝트인지 먼저 쓴다</b><br>“회원이 상품을 주문하는 쇼핑몰이다. 화면은 React와 TypeScript로 만든다.” 이 정도면 처음 들어온 사람이 어떤 작업인지 알 수 있다.</li>
+<li id="cc-tip-17"><b>자주 찾는 폴더를 적는다</b><br>로그인 화면, 서버 연결 코드, 테스트가 각각 어디에 있는지 실제 경로를 적는다. 매번 같은 파일을 찾는 시간을 아낀다.</li>
+<li id="cc-tip-18"><b>똑같은 실수를 두 번 지적했다면?</b><br>글쓴이는 오류를 찾으려고 잠깐 넣은 출력문 <code>console.log</code>를 작업 후 지우도록 지침에 적었다.</li>
+<li id="cc-tip-19"><b>수정하면 안 되는 파일을 지정한다</b><br>자동 생성 파일이나 다른 팀이 관리하는 파일은 경로와 이유를 같이 적는다. 중요한 파일의 보호는 실제 접근 권한으로도 설정한다.</li>
+<li id="cc-tip-20"><b>테스트를 실행할 폴더와 명령어 남기기</b><br>어느 폴더에서 어떤 명령으로 테스트하는지 적는다. 직접 실행해 본 명령을 써 두면 Claude도 같은 방식으로 결과를 확인할 수 있다.</li>
+<li id="cc-tip-21"><b>빈 문서가 막막하면 /init으로 시작한다</b><br><a href="ai.html#ai-install">Claude Code를 실행</a>하고 <code>/init</code>을 입력하면 프로젝트를 살펴 <code>CLAUDE.md</code> 초안을 만든다. 앱을 새로 만드는 일은 따로 요청한다.</li>
+<li id="cc-tip-22"><b>매일 치는 명령은 줄여 쓴다</b><br>글쓴이는 zsh 설정 파일 <code>.zshrc</code>에 <code>alias c="claude"</code>를 넣었다. 이후에는 <code>c</code>만 입력했다. 이 예시는 zsh용이다.</li>
+<li id="cc-tip-23"><b>코드 검토도 별칭 하나로 요청하기</b><br>매번 같은 기준으로 코드를 검토한다면 검토 문구까지 담은 별칭을 따로 만든다. 이름만 봐도 기능을 알아볼 수 있게 정한다.</li>
+<li id="cc-tip-24"><b>설명이 길어지면 말로 입력한다</b><br>글쓴이는 <a href="https://wisprflow.ai/">Wispr Flow</a>로 입력 조건까지 한 번에 설명했다. <a href="https://superwhisper.com/">Superwhisper</a>는 추천받은 도구로 소개했다. 보내기 전 파일명과 명령어는 눈으로 확인한다.</li>
+</ol>
+<h3 id="cc-tips-25">필요한 MCP만 연결하기 <small>원문 13~14편</small></h3>
+<ol start="25">
+<li id="cc-tip-25"><b>브라우저 확인은 Playwright에 맡긴다</b><br>MCP는 Claude가 외부 도구와 연결되는 방식이다. <a href="https://github.com/microsoft/playwright-mcp">Playwright MCP</a>를 연결하면 “테스트 화면에서 이메일을 비우고 로그인 버튼을 눌러 경고가 뜨는지 확인해 주세요”라고 시킬 수 있다.</li>
+<li id="cc-tip-26"><b>데이터 확인에는 Supabase를 쓴다</b><br><a href="https://supabase.com/docs/guides/getting-started/mcp">Supabase MCP</a>를 연결한 테스트 환경에서 “방금 만든 테스트 계정이 저장됐는지 조회만 해 주세요”라고 요청한다.</li>
+<li id="cc-tip-27"><b>웹 문서를 수집할 때는 Firecrawl을 쓴다</b><br><a href="https://www.firecrawl.dev/">Firecrawl</a>로 공개 문서 여러 페이지의 본문을 모아 필요한 항목별로 정리할 수 있다.</li>
+<li id="cc-tip-28"><b>코드 변경 검토는 GitHub와 연결한다</b><br><a href="https://github.com/github/github-mcp-server">GitHub MCP</a>를 연결하면 코드 변경을 제안하는 풀 리퀘스트(PR)를 지정해 “변경 이유와 테스트 결과를 정리해 주세요”라고 요청할 수 있다.</li>
+<li id="cc-tip-29"><b>연결한 서버 30개를 다 켜 둬야 할까?</b><br>글쓴이는 서버를 20~30개 등록해도 실제로 켜는 건 10개 미만으로 줄였다. <code>/mcp</code>에서 이번 프로젝트에 필요한 연결만 고른다.</li>
+<li id="cc-tip-30"><b>서버 하나가 제공하는 도구 수도 살핀다</b><br>한 서버가 조회, 수정, 삭제 등 여러 기능을 제공할 수 있다. 글쓴이는 도구 선택에 시간이 걸려 전체 80개 미만을 목표로 삼았다. 제품의 제한 수치는 아니다.</li>
+</ol>
+<h3 id="cc-tips-31">자동 검사와 역할 분담 <small>원문 15~18편</small></h3>
+<ol start="31">
+<li id="cc-tip-31"><b>매번 손으로 하는 검사는 훅으로 자동화한다</b><br>훅은 정한 시점에 자동으로 실행되는 작업이다. 예를 들어 Git에 변경 내용을 기록하기 직전에 코드 형식이 맞는지 검사할 수 있다.</li>
+<li id="cc-tip-32"><b>테스트가 실패하면 커밋을 멈춘다</b><br>글쓴이는 <a href="https://git-scm.com/docs/githooks">Git의 pre-commit 훅</a>으로 테스트를 실행했다. 검사에서 실패를 알리면 커밋이 중단되므로 고친 뒤 다시 시도한다.</li>
+<li id="cc-tip-33"><b>지우라고 적어 둔 출력문이 또 남았다면?</b><br>18번에서 지우라고 했던 <code>console.log</code>가 남으면 경고를 띄우는 식이다. Claude가 파일을 수정한 직후 점검하려면 <a href="https://code.claude.com/docs/en/hooks-guide">Claude Code의 PostToolUse</a>를 살펴본다.</li>
+<li id="cc-tip-34"><b>반복하던 절차를 스킬로 저장한다</b><br>예를 들어 코드 검토를 부탁할 때마다 같은 기준 다섯 개를 붙여 넣고 있다면 그 기준을 <a href="github.html#skill-use">스킬</a>로 만들어 필요할 때 불러온다.</li>
+<li id="cc-tip-35"><b>일의 순서는 Planner에게 맡긴다</b><br>“로그인 기능을 구현할 순서와 먼저 결정할 사항을 적어 주세요.” 계획을 맡은 에이전트가 일을 나누면 어느 단계부터 시작할지 고르기 쉽다.</li>
+<li id="cc-tip-36"><b>기술 선택은 Architect에게 묻는다</b><br>“지금 쓰는 도구로 로그인을 구현하는 방법과 새 도구를 추가하는 방법을 비교해 주세요.” 선택지마다 무엇을 관리해야 하는지 함께 묻는다.</li>
+<li id="cc-tip-37"><b>코드를 다 쓴 뒤에는 검토 역할을 따로 준다</b><br>Code Reviewer에게 변경된 부분을 보여 주고 “기존에 되던 동작 중 이번 수정으로 깨질 수 있는 걸 찾아 주세요”라고 요청한다.</li>
+<li id="cc-tip-38"><b>테스트를 처음 짜면 TDD Guide의 도움을 받는다</b><br>“코드는 잠깐 두고 로그인 성공과 실패를 어떻게 검사할지부터 정리해 주세요.” 원문에서 소개한 <code>/tdd</code>도 이 방식으로 진행하는 확장 명령이다.</li>
+<li id="cc-tip-39"><b>처음부터 끝까지 이어지는 동작도 확인한다</b><br><code>/e2e</code>는 실제 사용 순서를 따라가는 테스트를 만드는 확장 명령의 예다. 로그인 버튼을 누르고 내 계정 화면이 열리는 데까지 확인한다.</li>
+<li id="cc-tip-40"><b>내 대화창에는 왜 /tdd가 없을까?</b><br>글쓴이가 쓴 <code>/tdd</code>, <code>/e2e</code>, <code>/code-review</code>는 <a href="https://github.com/affaan-m/everything-claude-code">Everything Claude Code</a>를 소개하며 든 예다. 현재 쓸 수 있는 명령은 <code>/help</code>에서 확인한다.</li>
+</ol>
+<h3 id="cc-tips-41">어려운 문제와 개발 환경 <small>원문 19~21편</small></h3>
+<ol start="41">
+<li id="cc-tip-41"><b>어려운 문제 하나에만 ultrathink 쓰기</b><br>지원하는 Claude Code에서 요청에 <code>ultrathink</code>를 넣으면 그 요청에 한해 더 깊은 추론을 요구할 수 있다. 글쓴이는 원인을 찾기 어려운 오류에 썼다.</li>
+<li id="cc-tip-42"><b>프로젝트마다 필요한 프로그램 버전을 분리한다</b><br>A 프로젝트와 B 프로젝트에서 요구하는 Node 버전이 다르면 한쪽을 고치다가 다른 쪽이 실행되지 않을 수 있다. <a href="https://www.docker.com/">Docker</a>로 각 프로젝트의 실행 환경을 나눌 수 있다.</li>
+<li id="cc-tip-43"><b>VS Code도 해당 환경 안에서 연다</b><br><a href="https://code.visualstudio.com/docs/devcontainers/containers">Dev Containers</a> 설정을 준비하고 <code>Dev Containers: Reopen in Container</code>로 다시 연다. 터미널에서 해당 프로젝트에 맞는 버전이 나오는지 확인한다.</li>
+<li id="cc-tip-44"><b>선택이 어려울 때는 대안을 비교하게 한다</b><br>“로그인을 유지하는 방식 두 가지를 비교하고 각 방식에서 사용자가 다시 로그인해야 하는 경우를 알려 주세요.” 글쓴이는 이렇게 중요한 결정을 내릴 때 추론에 시간을 더 썼다.</li>
+</ol>
+<h3 id="cc-tips-45">테스트 주도 개발과 보안 <small>원문 22~24편</small></h3>
+<ol start="45">
+<li id="cc-tip-45"><b>먼저 성공 조건을 한 문장으로 쓴다</b><br>글쓴이가 든 로그인 예시라면 “등록된 이메일과 올바른 비밀번호를 입력하면 로그인에 성공한다”가 첫 테스트가 된다.</li>
+<li id="cc-tip-46"><b>RED · 기능을 만들기 전에 테스트를 돌린다</b><br>아직 로그인 기능이 없으므로 검사는 실패해야 한다. 테스트 도구 자체가 실행되지 않은 건지, 정말 로그인 기능이 없어서 실패한 건지 구분한다.</li>
+<li id="cc-tip-47"><b>GREEN · 방금 실패한 검사부터 통과시킨다</b><br>로그인 성공 조건을 만족하는 데 필요한 부분부터 구현한다. 같은 검사를 다시 돌려 결과가 성공으로 바뀌는지 본다.</li>
+<li id="cc-tip-48"><b>IMPROVE · 통과한 뒤 코드를 정리한다</b><br>중복된 부분을 합치거나 이름을 읽기 쉽게 바꾼다. 다시 검사했을 때 결과가 그대로여야 코드 정리가 끝난다.</li>
+<li id="cc-tip-49"><b>다음 조건으로 같은 순서를 반복한다</b><br>이번에는 암호가 틀리면 로그인이 거절되는지 확인한다. 글쓴이는 이 방식을 반복해 해커톤에서 테스트가 실행한 코드 비율이 80%를 넘었다고 했다.</li>
+<li id="cc-tip-50"><b>API 키를 코드에 직접 넣지 않는다</b><br>외부 서비스 접속에 쓰는 비밀 키는 환경 변수로 읽게 하고 이 원칙을 <code>CLAUDE.md</code>에 적는다. 키가 들어 있는 파일이 커밋 대상에 섞이지 않았는지도 살핀다.</li>
+<li id="cc-tip-51"><b>배포 전에 보안 검토를 따로 요청한다</b><br>Security Reviewer에게 “입력값이 데이터베이스 명령이나 화면의 코드로 실행될 가능성, 사용자 동의 없이 요청이 처리될 가능성을 살펴봐 주세요”라고 맡긴다. 지적한 부분은 직접 재확인한다.</li>
+</ol>
+<h3 id="cc-tips-52">VS Code 단축키와 요청 문장 <small>원문 25~26편</small></h3>
+<ol start="52">
+<li id="cc-tip-52"><b>명령 이름만 알면 Ctrl+Shift+P를 누른다</b><br>Windows의 VS Code에서 명령 팔레트가 열린다. 메뉴 위치가 기억나지 않아도 명령 이름으로 찾을 수 있다.</li>
+<li id="cc-tip-53"><b>선택한 줄의 주석은 Ctrl+/로 켜고 끈다</b><br>코드 편집기에서 여러 줄을 선택한 뒤 한 번 누르면 주석으로 바뀌고 다시 누르면 풀린다.</li>
+<li id="cc-tip-54"><b>같은 단어를 더 고르려면 Ctrl+D를 누른다</b><br>VS Code 편집기에서 단어를 선택한 뒤 누를 때마다 다음 일치 항목까지 선택된다. Claude Code 터미널에서는 기능이 다르다.</li>
+<li id="cc-tip-55"><b>버튼이 들어갈 화면부터 알려 준다</b><br>“버튼을 만들어 주세요” 대신 “로그인 화면의 비밀번호 입력칸 아래에 로그인 버튼을 추가해 주세요”라고 위치와 목적을 알려 준다.</li>
+<li id="cc-tip-56"><b>기본 모양을 구체적으로 지정한다</b><br>글쓴이는 버튼 배경을 파란색으로, 글씨를 흰색으로 지정했다. 결과를 보고 다시 색을 맞추는 일을 줄일 수 있다.</li>
+<li id="cc-tip-57"><b>마우스를 올렸을 때와 눌렀을 때를 나눈다</b><br>“마우스를 올리면 배경만 진한 파란색으로 바뀌게 해 주세요.” 이렇게 쓰면 어느 순간에 모양이 달라져야 하는지 분명해진다.</li>
+<li id="cc-tip-58"><b>클릭하면 어디에 요청할지 적는다</b><br>“클릭하면 입력한 이메일과 비밀번호로 기존 <code>/auth/login</code>에 로그인 요청을 보내 주세요.” 실제 프로젝트에 있는 주소를 알려 주면 Claude가 임의로 정할 필요가 없다.</li>
+</ol>
+<h3 id="cc-tips-59">Git 병렬 작업과 검토 요청 <small>원문 27~29편</small></h3>
+<ol start="59">
+<li id="cc-tip-59"><b>작업 중에 긴급 수정 요청이 들어왔다면?</b><br>새 기능을 반쯤 만들었는데 긴급 수정 요청이 오면, 원래 작업 폴더는 열어 둔 채 다른 브랜치를 별도 폴더에 꺼낼 수 있다.</li>
+<li id="cc-tip-60"><b>다른 브랜치를 옆 폴더에서 연다</b><br>저장소 터미널에서 <code>git worktree add ../feature-b feature-b</code>를 실행한다. 기존 <code>feature-b</code> 브랜치가 다른 작업 폴더에 열려 있지 않을 때 쓰는 예다.</li>
+<li id="cc-tip-61"><b>작업할 폴더를 확인하고 시작한다</b><br>VS Code 새 창에서 방금 만든 폴더를 연다. <code>git worktree list</code>로 각 폴더와 브랜치의 짝을 확인하면 엉뚱한 곳에 수정을 맡길 일을 줄일 수 있다.</li>
+<li id="cc-tip-62"><b>긴 작업은 중간에도 되돌릴 지점을 만든다</b><br>글쓴이는 실수로 작업을 잃지 않으려고 저장 시점에 자동 커밋하는 방법을 제안했다. 처음에는 기능 하나가 동작할 때마다 직접 커밋해도 된다.</li>
+<li id="cc-tip-63"><b>저장 자동화와 Git 훅을 구분한다</b><br>파일 저장 순간에 실행하려면 편집기 등에서 따로 설정해야 한다. Git의 기본 훅 목록에는 <code>post-save</code>나 <code>post-push</code>가 없다.</li>
+<li id="cc-tip-64"><b>자동 커밋에 어떤 파일이 포함될까?</b><br>저장할 때마다 모든 파일을 자동으로 커밋하면 작업과 무관한 문서나 비밀 설정도 기록될 수 있다. VS Code 소스 제어에서 필요한 파일만 고른다.</li>
+<li id="cc-tip-65"><b>검토 요청 양식은 저장소에 한 번만 만든다</b><br>기본 브랜치에 <a href="https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository">.github/pull_request_template.md</a>를 두면 새 <a href="github.html#access-pr">풀 리퀘스트</a>를 작성할 때 양식이 나타난다.</li>
+<li id="cc-tip-66"><b>검토자가 따라 할 방법까지 적는다</b><br>양식에 변경 내용, 테스트 순서, 화면 캡처, 점검 목록을 둔다. “로그인 수정” 한 줄보다 “빈 이메일로 시도하면 경고가 뜬다”라고 적어야 다른 사람도 확인할 수 있다.</li>
+</ol>
+<h3 id="cc-tips-67">오늘 바로 시작하는 방법 <small>원문 30~33편</small></h3>
+<ol start="67">
+<li id="cc-tip-67"><b>첫날은 프로젝트 소개 세 줄부터 쓴다</b><br><code>CLAUDE.md</code>에 무엇을 만드는지, 어느 파일을 보는지, 무엇으로 결과를 확인하는지 한 줄씩 적는다.</li>
+<li id="cc-tip-68"><b>작은 기능 하나로 계획부터 검사까지 해 본다</b><br>로그인 화면 전체가 부담스럽다면 빈 이메일을 입력했을 때 경고를 띄우는 일부터 해 본다. 성공 조건을 말하고 결과를 직접 확인한다.</li>
+<li id="cc-tip-69"><b>대화창을 닫기 전에 오늘 한 일 남기기</b><br>“오늘 확인한 결과, 아직 안 되는 것, 다음에 시작할 일을 HANDOFF.md에 적어 주세요.” 저장된 내용을 읽어 보고 빠진 부분만 고친다.</li>
+<li id="cc-tip-70"><b>다음 날 30분은 그 메모부터 시작한다</b><br>글쓴이는 하루 30분씩 연습하라고 권했다. 새 대화에서 메모를 읽히고 어제 남긴 일 하나를 끝내면 인계가 제대로 됐는지 알 수 있다.</li>
+</ol>
 <details id="claude-thread-notes">
-<summary>참고용 · 글쓴이가 작업 방식을 바꾼 사연 (1~33)</summary>
-<p><small>퀀텀점프클럽(@qjc.ai) · 2026-01-19 게시<br>연속 글 33편을 순서대로 읽고, 서로 이어지는 대목을 묶어 다시 썼다. 숫자는 게시물 순서다.</small></p>
-<h3>1~3 · “로그인 만들어 주세요”에 빠진 말들</h3>
-<p>글쓴이가 처음부터 Claude Code를 대단하게 여긴 건 아니었다. 그런데 로그인 하나를 시켜 보자. 화면에 이메일 입력칸이 보이면 완성일까? 비밀번호를 확인해야 하고, 내일 다시 들어왔을 때도 로그인 상태를 유지할지 정해야 한다. 한마디로 부탁한 일에 벌써 세 가지 결정이 숨어 있다.</p>
-<p>그래서 글쓴이는 새로 온 동료에게 일을 설명하듯 하나씩 나눠 맡겼다. 쇼핑몰처럼 일이 커지면 계획 모드에서 전체 순서부터 짚었다. 그래야 결제 화면까지 다 만든 뒤에야 첫 단추가 잘못됐다는 걸 발견하는 일을 피할 수 있다.</p>
-<h3>4~7 · 두 시간을 써 보고 나서야 적게 된 것</h3>
-<p>대화 초반에 합의한 내용이 뒤로 갈수록 엇나갔다. 그렇다고 덜컥 대화를 비웠더니 이번엔 앞서 말한 두 시간이 날아갔다. 글쓴이가 새 대화를 열기 전에 <code>HANDOFF.md</code>부터 쓰게 된 사정이다.</p>
-<p>그가 쓰던 요령도 꽤 구체적이다. 작은 작업 3~5개가 끝날 무렵 흐름을 돌아보고, <code>/compact</code>로 세 번쯤 줄인 대화는 인계 메모를 남긴 뒤 새로 열었다. 당시엔 8만~10만 토큰 부근에서 답이 느려진다고 느꼈다고 한다. 사람마다 하는 일이 다르니, 그 숫자를 내 대화의 유통기한으로 삼을 필요는 없다.</p>
-<h3>8~12 · 매번 잔소리하던 것부터 파일에 썼다</h3>
-<p>글쓴이가 프로젝트 설명서에 실제로 넣은 규칙 중 하나는 디버깅할 때 잠깐 찍어 본 <code>console.log</code>를 남겨 두지 말라는 것이었다. 나는 이 예가 좋았다. ‘우리 프로젝트의 개발 철학’을 쓰라고 하면 막막한데, 어제 두 번 지적한 걸 하나 적으라면 금방 떠오른다.</p>
-<p>그렇게 <code>CLAUDE.md</code>에 사용 기술, 자주 찾는 파일, 손대면 안 되는 곳, 테스트 방법을 모았다. 처음엔 <code>/init</code>으로 밑그림을 잡았다. 자주 치는 <code>claude</code>는 zsh에서 <code>c</code> 한 글자로 줄였고, 설명이 길어지면 Wispr Flow로 말해서 입력했다. Superwhisper는 다른 사람에게 추천받은 도구로 소개했다.</p>
-<h3>13~18 · 도구를 잔뜩 연결하고는 도로 껐다</h3>
-<p>브라우저는 Playwright, 데이터베이스는 Supabase, 웹 자료 수집은 Firecrawl, 코드 검토는 GitHub. MCP로 하나씩 연결하다 보니 정작 이번 일에 무슨 도구를 쓸지 고르는 데 시간이 들었다고 한다. 그래서 서버를 20~30개 등록해 두더라도 한 프로젝트에 켜 두는 건 10개 미만, 도구는 80개 미만으로 잡았다. 글쓴이가 정한 기준이다.</p>
-<p>아까 지우라고 적어 둔 <code>console.log</code>가 그래도 남으면 어쩔까? 글쓴이는 커밋할 때 한 번 더 걸리게 했다. 깜빡한 출력문은 경고를 띄우고, 테스트가 실패하면 커밋을 멈추게 했다. 규칙 한 줄이 실제 검사로 바뀌는 지점이다.</p>
-<p>계획과 설계, 테스트 작성, 코드 검토는 역할을 나눠 맡겼다. 이때 소개한 확장 모음에 <code>/tdd</code>, <code>/e2e</code>, <code>/code-review</code>가 등장한다. 내 대화창에 없다면 <code>/help</code>로 지금 쓸 수 있는 명령부터 확인한다.</p>
-<h3>19~23 · 오래 생각할 일과 직접 해 볼 일</h3>
-<p>글쓴이는 설계가 복잡하거나 원인을 못 찾는 오류에 <code>ultrathink</code>와 확장 사고를 활용했다. 반면 두 프로젝트가 서로 다른 Node 버전을 요구한다면 생각할 시간을 더 줘도 버전은 그대로다. 이럴 때 소개한 방법이 Docker나 개발 컨테이너로 실행 환경을 나누는 것이다.</p>
-<p>로그인 얘기로 돌아가 보자. 이번에는 올바른 이메일과 암호를 넣으면 로그인에 성공하는지부터 검사한다. 기능을 만들기 전이니 먼저 실패해야 맞다. 그다음 통과할 만큼 구현하고, 읽기 좋게 다듬은 뒤 다시 돌린다. 글쓴이는 해커톤에서 이 순서로 작업해 테스트가 실행한 코드의 비율이 80%를 넘었다고 했다.</p>
-<h3>24~29 · 마저 고치고 있는데 급한 일이 들어왔다</h3>
-<p>글쓴이는 비밀 키를 코드에 적지 않는 규칙을 두고 배포 전에 보안 검토를 따로 맡겼다. 손에 익힐 단축키로는 명령 팔레트 열기, 주석 전환, 같은 단어 선택을 꼽았다. 정작 부탁할 때는 몇 글자 더 썼다. 파란 버튼 하나도 어느 화면에 붙일지, 마우스를 올리면 어떤 색이 될지, 누르면 어디로 요청을 보낼지 적었다.</p>
-<p>그 버튼을 반쯤 고쳤는데 당장 운영 중인 화면을 고쳐 달라는 연락이 왔다고 하자. 하던 일을 어디까지 저장했더라, 지금 브랜치를 바꿔도 되나 싶어진다. 이때 글쓴이가 반겼던 기능이 워크트리다. 옆 폴더에 긴급 수정용 브랜치를 열면 만들던 버튼은 그 자리에 그대로 있다.</p>
-<p>글쓴이는 저장할 때마다 자동으로 커밋하는 방법도 제안했다. 여기서는 어떤 파일이 딸려 들어가는지 먼저 살펴보자. 나중에 동료에게 검토를 부탁할 때는 변경점, 확인 방법, 화면 사진을 넣을 자리를 미리 만들어 둔 풀 리퀘스트 양식이 요긴하다.</p>
-<h3>30~33 · 결국 첫날에 하라는 일은 세 줄이었다</h3>
-<p>이만큼 많은 얘기를 한 사람이 첫날 과제로 권한 건 의외로 소박하다. 프로젝트를 세 줄로 설명해 두고, 오늘 뭘 했는지 적고 나서 자리를 뜨는 것. 매일 30분씩 작은 일을 해 보라는 말로 글을 맺는다.</p>
-<p>내가 오늘 그중 딱 한 줄만 남긴다면 이거다. <b>내일은 공룡부터 쳐 볼 것.</b></p>
-<p><small>마지막 글에 적힌 참고 자료는 ykdojo와 Ado Kukic의 Claude Code 팁, affaan-m의 Everything Claude Code 저장소와 게시물, Anthropic과 MCP 공식 문서다.</small></p>
+<summary>참고용 · 글쓴이의 실제 설정과 경험</summary>
+<p>퀀텀점프클럽(@qjc.ai)이 2026년 1월 19일에 올린 연속 글의 기록이다. 아래 숫자는 글쓴이가 당시 사용하던 기준이다.</p>
+<p><b>대화를 지우기 전</b> · 작업 내용을 미리 적어 두지 않았다가 새 세션에서 두 시간 동안 다시 설명한 일이 있었다. 그 뒤로는 완료한 일, 다음 할 일, 주의 사항을 인계 파일에 남겼다.</p>
+<p><b>대화 길이</b> · 작은 일 3~5개를 마칠 때마다 정리하고, 요약을 세 번쯤 한 다음 대화를 새로 열었다. 당시에는 10만 토큰이 되기 전에 대화를 교체하려 했다고 한다.</p>
+<p><b>도구 수</b> · MCP 서버를 20~30개 등록해 놓고 그중 10개 미만만 활성화했다. 전체 도구 수는 80개 미만으로 관리했다. 쓸 도구를 고르는 데 시간이 든다는 게 이유였다.</p>
+<p><b>해커톤에서 쓴 테스트 방법</b> · 실패를 먼저 확인한 뒤 구현하고 코드를 정리하는 순서를 반복했다. 테스트가 실행한 코드의 비율이 80%를 넘었다고 밝혔다.</p>
+<p><b>마지막 글에 밝힌 출처</b> · ykdojo와 Ado Kukic의 Claude Code 팁, affaan-m의 Everything Claude Code 저장소와 게시물, Anthropic Claude Code 문서, Model Context Protocol 공식 사이트다.</p>
 </details>
-<details><summary>직접 써 보고 싶을 때 · 도구와 공식 문서</summary>
-<ul>
-<li><b>외부 연결</b> · <code>/mcp</code>에서 필요한 연결만 켠다. 화면 점검에는 <a href="https://github.com/microsoft/playwright-mcp">Playwright MCP</a>, 저장소 검토에는 <a href="https://github.com/github/github-mcp-server">GitHub MCP</a>를 쓸 수 있다.</li>
-<li><b>역할 분담</b> · 반복 절차는 <a href="github.html#skill-use">스킬</a>로 정리하고 계획, 구현, 검토는 역할별로 나눈다. 원문에 나온 <a href="https://github.com/affaan-m/everything-claude-code">외부 확장 모음</a>의 <code>/tdd</code> 같은 명령은 설치 환경에 따라 달라진다. <code>/help</code>로 먼저 확인한다.</li>
-<li><b>병렬 작업</b> · <a href="https://git-scm.com/docs/git-worktree">Git 워크트리</a>로 브랜치마다 작업 폴더를 따로 열고 각 에이전트에 담당 폴더를 알려 준다. 실행 환경까지 다르면 <a href="https://code.visualstudio.com/docs/devcontainers/containers">개발 컨테이너</a>를 고려한다.</li>
-<li><b>자동 점검</b> · 커밋 전 테스트는 <a href="https://git-scm.com/docs/githooks">Git의 pre-commit 훅</a>에, 도구 실행 후 파일 정리는 <a href="https://code.claude.com/docs/en/hooks-guide">Claude Code의 PostToolUse 훅</a>에 연결할 수 있다. 저장할 때 전부 자동 커밋하면 비밀 키나 무관한 파일도 들어갈 수 있다.</li>
-<li><b>검토 요청</b> · <a href="https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository">.github/pull_request_template.md</a>에 변경점, 테스트 방법, 화면 예시를 적을 칸을 두면 <a href="github.html#access-pr">풀 리퀘스트</a>를 작성할 때 재사용할 수 있다.</li>
-</ul></details>
 </div>
 </article>
 
@@ -354,7 +403,7 @@
 <li data-fn="video-cost">금액과 크레딧은 영상에서 말하고 보여 준 값이다. 2천만 원 계산은 영상이 힉스필드의 공개 자료를 근거로 한 것이며, 원자료와 현재 요금은 확인하지 않았다. 비용이 절반이 된다는 것도 직접 확인하지 않았다.</li>
 <li data-fn="video-spec">2026-11-29에 Wan 3.0 공식 GitHub README와 힉스필드 API 문서를 읽었다. 씨댄스 수치는 API 기준이라 웹 화면이나 CLI의 제한은 다를 수 있고, 요금은 확인하지 않았다.</li>
 <li data-fn="video-skill">설치 순서는 영상과 설명란의 안내다. 파일은 받지도 실행하지도 않았다. Codex의 <code>$</code> 호출 방식은 OpenAI의 Codex 스킬 문서로 확인했다. 제작자가 아닌 곳에서 받은 파일은 쓰지 않는다.</li>
-<li data-fn="claude-thread">2026-12-18에 <a href="https://www.threads.com/@qjc.ai/post/DTuH_Xsj4tp?hl=ko">@qjc.ai의 연속 글</a> 33개를 읽고 핵심을 실습 순서로 재구성했다. 두 시간은 글쓴이가 회고한 시간이다. 과일 가게와 대화 예시는 이 가이드에서 만든 실습이다. <a href="https://code.claude.com/docs/en/commands">Claude Code 명령어</a>와 <a href="https://code.claude.com/docs/en/memory">프로젝트 지침</a>은 공식 문서로 확인했다. /init은 CLAUDE.md 초안을 만드는 명령이다. 원문의 post-save와 post-push는 Git 표준 훅 목록에 없다.</li>
+<li data-fn="claude-thread">2026-12-18에 <a href="https://www.threads.com/@qjc.ai/post/DTuH_Xsj4tp?hl=ko">@qjc.ai의 연속 글</a> 33편을 확인했다. 제목에 나온 70가지 팁을 읽기 쉽게 나누고 요청 예문을 덧붙였다. <a href="https://code.claude.com/docs/en/commands">Claude Code 명령어</a>, <a href="https://code.claude.com/docs/en/memory">프로젝트 지침</a>, <a href="https://code.claude.com/docs/en/interactive-mode">모드 전환</a>, <a href="https://code.claude.com/docs/en/model-config">추론 설정</a>, <a href="https://git-scm.com/docs/githooks">Git 훅</a>과 <a href="https://code.visualstudio.com/docs/reference/default-keybindings">Windows용 VS Code 단축키</a>는 공식 문서 기준으로 정리했다.</li>
 </ol>
 </section>
 </main>
